@@ -1,9 +1,11 @@
 # Hardware Setup Guide
 
-Reference diagrams:
-- [`motor_controller_circuit.png`](../hardware/circuit_diagram/motor_controller_circuit.png)
-- [`camera_power_circuit.png`](../hardware/circuit_diagram/camera_power_circuit.png)
-- [`complete_circuit.png`](../hardware/circuit_diagram/complete_circuit.png)
+Reference diagrams (dashed lines = **UNVERIFIED**; pin-to-pin tables in [`hardware/diagrams/README.md`](../hardware/diagrams/README.md)):
+- Fig. 1 — [`motor_controller_circuit.png`](../hardware/diagrams/motor_controller_circuit.png)
+- Fig. 2 — [`esp32_camera_circuit.png`](../hardware/diagrams/esp32_camera_circuit.png)
+- Fig. 3 — [`complete_hardware_wiring.png`](../hardware/diagrams/complete_hardware_wiring.png)
+
+![Figure 3 — Complete Hardware Wiring Diagram](../hardware/diagrams/complete_hardware_wiring.png)
 
 ## 1. Motor Controller Wiring (Confirmed Signal Map)
 
@@ -20,7 +22,12 @@ Reference diagrams:
 5. Connect the **DC drive motor(s)** to L298N `OUT3` / `OUT4` (Channel B).
 6. Connect motor power to L298N `VMS` / `GND` matching the verified voltage rating of your motors and battery (**exact ratings TBD**).
 
+![Figure 1 — ESP32-WROOM Motor Controller Circuit](../hardware/diagrams/motor_controller_circuit.png)
+
 ## 2. ESP32-CAM Setup (Confirmed USB Programmer Path)
+
+![Figure 2 — AI Thinker ESP32-CAM Circuit](../hardware/diagrams/esp32_camera_circuit.png)
+
 
 1. Ensure the **OV2640 ribbon cable** is seated firmly in the AI Thinker ESP32-CAM connector.
 2. Seat the ESP32-CAM onto the **USB programmer board (`ESP32-CAM-MB`)**.

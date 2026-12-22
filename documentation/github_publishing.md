@@ -16,7 +16,7 @@ Before publishing:
 1. Open [`README.md`](../README.md) and replace the contributor placeholder under Section 21 with real team names / GitHub handles.
 2. Confirm you are happy with the [MIT License](../LICENSE) (or swap it if your team/university requires a different license).
 3. Double-check no Wi-Fi passwords or private hotspot names appear anywhere in tracked files.
-4. Review the four rendered diagrams in `hardware/circuit_diagram/`.
+4. Review the four rendered diagrams in `hardware/diagrams/` (see its `README.md`).
 
 ## First Commit & Push Steps
 
@@ -41,4 +41,4 @@ git remote add origin https://github.com/<YOUR_USERNAME>/robotics-monitoring-sys
 git push -u origin main
 ```
 
-*(Optional)* After testing the buck converter and confirming battery/motor specifications, update `hardware/components.md`, `hardware/circuit_diagram/camera_power_circuit.svg` (and re-export `.png`), and `documentation/testing.md`.
+*(Optional)* After testing the buck converter and confirming battery/motor specifications, update `hardware/components.md`, `hardware/diagrams/tools/generate_diagrams.py` (switch the buck path from dashed to solid, then run `render_png.py`), and `documentation/testing.md`.

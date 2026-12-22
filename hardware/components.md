@@ -16,6 +16,8 @@ Every component listed below is confirmed from the project source code, presenta
 
 ---
 
+Wiring diagrams and pin-to-pin tables: [`diagrams/README.md`](diagrams/README.md).
+
 ## Important Hardware Notes
 
 1. **Two Physically Separate ESP32 Boards:** The ESP32-WROOM motor controller and the AI Thinker ESP32-CAM are completely independent boards. They share no wired GPIO links — motor control runs over Bluetooth Classic (`RC_CAR`) and camera streaming runs over Wi-Fi.

@@ -114,7 +114,7 @@ Full details: [`hardware/components.md`](hardware/components.md).
 
 ## 7. System Architecture
 
-![System Architecture Diagram](hardware/circuit_diagram/system_architecture.png)
+![Figure 4 — System Communication Architecture](hardware/diagrams/system_communication_architecture.png)
 
 Motor control and camera monitoring are **completely independent**:
 
@@ -132,20 +132,28 @@ Bluetooth Controller (Phone/App)        AI Thinker ESP32-CAM + OV2640
 DC Motors (Steering + Drive)
 ```
 
-Editable source: [`hardware/circuit_diagram/system_architecture.svg`](hardware/circuit_diagram/system_architecture.svg) · Detailed notes: [`documentation/system_architecture.md`](documentation/system_architecture.md).
+Editable source: [`hardware/diagrams/system_communication_architecture.svg`](hardware/diagrams/system_communication_architecture.svg) · Detailed notes: [`documentation/system_architecture.md`](documentation/system_architecture.md).
 
 ---
 
 ## 8. Hardware Connections & Circuit Diagrams
 
-### Complete System Circuit Overview
-![Complete System Circuit Diagram](hardware/circuit_diagram/complete_circuit.png)
+Engineering diagrams (A4 landscape, 300 DPI PNG + editable SVG) with pin-to-pin wiring tables: [`hardware/diagrams/README.md`](hardware/diagrams/README.md). Dashed lines mark **UNVERIFIED** connections.
 
-### Motor Controller Circuit (Verified Signal Map)
-![Motor Controller Circuit Diagram](hardware/circuit_diagram/motor_controller_circuit.png)
+### Figure 1 — ESP32-WROOM Motor Controller Circuit
+![Figure 1 — ESP32-WROOM Motor Controller Circuit](hardware/diagrams/motor_controller_circuit.png)
+[SVG](hardware/diagrams/motor_controller_circuit.svg)
 
-### ESP32-CAM & Power Distribution (Buck Path Marked UNVERIFIED)
-![ESP32-CAM and Power Circuit Diagram](hardware/circuit_diagram/camera_power_circuit.png)
+### Figure 2 — AI Thinker ESP32-CAM Circuit (Buck Path Marked UNVERIFIED)
+![Figure 2 — AI Thinker ESP32-CAM Circuit](hardware/diagrams/esp32_camera_circuit.png)
+[SVG](hardware/diagrams/esp32_camera_circuit.svg)
+
+### Figure 3 — Complete Hardware Wiring Diagram
+![Figure 3 — Complete Hardware Wiring Diagram](hardware/diagrams/complete_hardware_wiring.png)
+[SVG](hardware/diagrams/complete_hardware_wiring.svg)
+
+### Figure 4 — System Communication Architecture
+See [Section 7](#7-system-architecture) · [SVG](hardware/diagrams/system_communication_architecture.svg)
 
 > **Safety Warning:** Powering the ESP32-CAM from the buck converter is **UNVERIFIED / TO BE TESTED**. Always measure the buck converter output with a multimeter before connecting it to the ESP32-CAM `5V` pin.
 
@@ -194,11 +202,14 @@ ROBOTICS-MONITORING-SYSTEM/
 ├── hardware/
 │   ├── components.md
 │   ├── pin_configuration.md
-│   └── circuit_diagram/
-│       ├── complete_circuit.png (.svg)
-│       ├── motor_controller_circuit.png (.svg)
-│       ├── camera_power_circuit.png (.svg)
-│       └── system_architecture.png (.svg)
+│   ├── diagrams/                         # Current engineering diagrams (300 DPI PNG + SVG)
+│   │   ├── README.md                     # Diagram guide + pin-to-pin wiring tables
+│   │   ├── motor_controller_circuit.png (.svg)
+│   │   ├── esp32_camera_circuit.png (.svg)
+│   │   ├── complete_hardware_wiring.png (.svg)
+│   │   ├── system_communication_architecture.png (.svg)
+│   │   └── tools/                        # generate_diagrams.py, render_png.py
+│   └── circuit_diagram/                  # Earlier dark-theme diagrams (superseded)
 ├── documentation/
 │   ├── project_overview.md
 │   ├── system_architecture.md
@@ -347,6 +358,10 @@ Full guide: [`documentation/troubleshooting.md`](documentation/troubleshooting.m
 - Exact buck converter module model and current rating.
 - Field power source for ESP32-WROOM (USB vs regulated `5 V`).
 - L298N `5V` regulator jumper position and full field-load driving test.
+- Whether the motor battery also feeds the buck converter (decides whether the two subsystem grounds are common).
+- Drive-motor count / parallel wiring and motor lead polarity.
+
+> **Firmware note:** the Bluetooth sketch (`motor_controller.ino`) has no command-timeout stop — if the Bluetooth link drops mid-move, the last command stays active. The alternate Wi-Fi sketch has a `700 ms` safety stop.
 
 ---
 

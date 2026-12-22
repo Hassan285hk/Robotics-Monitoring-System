@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="1754" height="1240" viewBox="0 0 1754 1240" font-family="Arial, Helvetica, 'Segoe UI', sans-serif">
+<title>Figure 4 - System Communication Architecture (Robotics Monitoring System)</title>
+<desc>Path 1: user operates a phone serial RC app, Bluetooth Classic SPP to ESP32-WROOM, GPIO to L298N, outputs to DC motors. Path 2: OV2640 to ESP32-CAM, Wi-Fi to router, HTTP/MJPEG to the browser dashboard viewed by the user.</desc>
+<defs>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D32F2F"/></marker>
+<marker id="arr-black" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#212121"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EF6C00"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A1B9A"/></marker>
+<marker id="arr-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#757575"/></marker>
+<marker id="arr-bus" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#90A4AE"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFF5F5"/><line x1="0" y1="0" x2="0" y2="10" stroke="#FFD6D6" stroke-width="4"/></pattern>
+</defs>
+<g id="layer-frame" inkscape:groupmode="layer" inkscape:label="Frame &amp; title">
+<rect x="0" y="0" width="1754" height="1240" fill="#FFFFFF"/>
+<rect x="12" y="12" width="1730" height="1216" fill="none" stroke="#1F2933" stroke-width="2.5"/>
+<text x="40" y="58" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2933">Figure 4 — System Communication Architecture</text>
+<text x="40" y="90" font-size="16" font-weight="normal" text-anchor="start" fill="#52606D">Who talks to what, over which medium — control path (Bluetooth Classic) and video path (Wi-Fi) are independent</text>
+<text x="1714" y="58" font-size="16" font-weight="bold" text-anchor="end" fill="#52606D">ROBOTICS MONITORING SYSTEM</text>
+<line x1="24" y1="106" x2="1730" y2="106" stroke="#1F2933" stroke-width="1.5"/>
+</g>
+<g id="layer-panels" inkscape:groupmode="layer" inkscape:label="Lanes">
+<rect class="box" x="250" y="118" width="1476" height="402" rx="10" fill="#F7FAFE" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="270" y="146" font-size="17" font-weight="bold" text-anchor="start" fill="#1565C0">PATH 1 — MOTOR CONTROL  ·  Bluetooth Classic  (primary firmware: motor_controller.ino)</text>
+<rect class="box" x="250" y="540" width="1476" height="450" rx="10" fill="#F6FBF6" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="1706" y="568" font-size="17" font-weight="bold" text-anchor="end" fill="#2E7D32">PATH 2 — VIDEO MONITORING  ·  Wi-Fi  (esp32_camera.ino)</text>
+</g>
+<g id="layer-components" inkscape:groupmode="layer" inkscape:label="Blocks">
+<g id="user"><title>User / operator</title>
+<text x="127" y="452" font-size="16" font-weight="bold" text-anchor="middle" fill="#1F2933">USER /</text>
+<text x="127" y="472" font-size="16" font-weight="bold" text-anchor="middle" fill="#1F2933">OPERATOR</text>
+<circle cx="127" cy="502" r="18" fill="#FFFFFF" stroke="#1F2933" stroke-width="3"/><path d="M127,520 L127,566 M101,536 L153,536 M127,566 L107,600 M127,566 L147,600" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="bt-controller"><title>BLUETOOTH CONTROLLER</title>
+<rect class="box" x="300" y="196" width="240" height="116" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="316" y="224" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">BLUETOOTH CONTROLLER</text>
+<text x="316" y="245" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Phone + serial RC app</text>
+<text x="316" y="266" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Sends F B L R G I H J S</text>
+<text x="316" y="287" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Speed 1 / 3 / 9</text>
+</g>
+<g id="esp32-wroom"><title>ESP32-WROOM</title>
+<rect class="box" x="680" y="196" width="240" height="116" rx="10" fill="#EEF3F8" stroke="#37474F" stroke-width="2"/>
+<text x="696" y="224" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ESP32-WROOM</text>
+<text x="696" y="245" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">motor_controller.ino</text>
+<text x="696" y="266" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">BT device “RC_CAR”</text>
+<text x="696" y="287" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">PWM 1 kHz, 8-bit</text>
+</g>
+<g id="l298n"><title>L298N</title>
+<rect class="box" x="1060" y="196" width="240" height="116" rx="10" fill="#FFF4F1" stroke="#8E2A1E" stroke-width="2"/>
+<text x="1076" y="224" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">L298N</text>
+<text x="1076" y="245" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Dual H-bridge driver</text>
+<text x="1076" y="266" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Ch A: steering</text>
+<text x="1076" y="287" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Ch B: drive</text>
+</g>
+<g id="dc-motors"><title>DC MOTORS</title>
+<rect class="box" x="1440" y="196" width="260" height="116" rx="10" fill="#FFF8E1" stroke="#EF6C00" stroke-width="2"/>
+<text x="1456" y="224" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">DC MOTORS</text>
+<text x="1456" y="245" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">M1 steering (OUT1/OUT2)</text>
+<text x="1456" y="266" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">M2 drive (OUT3/OUT4)</text>
+<text x="1456" y="287" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Ratings &amp; count: TBD</text>
+</g>
+<g id="esp32-power"><title>ESP32 POWER</title>
+<rect class="box" x="680" y="392" width="240" height="100" rx="10" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="696" y="420" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ESP32 POWER</text>
+<text x="696" y="441" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">USB 5 V (bench / flashing)</text>
+<text x="696" y="462" font-size="14" font-weight="normal" text-anchor="start" fill="#C62828">Field supply: TBD</text>
+</g>
+<g id="motor-supply"><title>MOTOR SUPPLY</title>
+<rect class="box" x="1060" y="392" width="240" height="100" rx="10" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="1076" y="420" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">MOTOR SUPPLY</text>
+<text x="1076" y="441" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Battery spec: TBD</text>
+<text x="1076" y="462" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">UNVERIFIED</text>
+</g>
+<g id="web-dashboard"><title>WEB DASHBOARD</title>
+<rect class="box" x="300" y="626" width="240" height="130" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="316" y="654" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">WEB DASHBOARD</text>
+<text x="316" y="675" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Browser: page :80 or RC DRIVE</text>
+<text x="316" y="696" font-size="14" font-weight="normal" text-anchor="start" fill="#1B5E20">Live MJPEG view — confirmed</text>
+<text x="316" y="717" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">Drive pad: Preview Mode</text>
+<text x="316" y="738" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">(HTTP only — no Bluetooth)</text>
+</g>
+<g id="wifi-router"><title>Wi-Fi ROUTER / HOTSPOT</title>
+<rect class="box" x="680" y="636" width="240" height="110" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="696" y="664" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">Wi-Fi ROUTER / HOTSPOT</text>
+<text x="696" y="685" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">2.4 GHz LAN</text>
+<text x="696" y="706" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">DHCP IP (test: 50.0.0.40)</text>
+</g>
+<g id="esp32-cam"><title>AI THINKER ESP32-CAM</title>
+<rect class="box" x="1060" y="636" width="240" height="110" rx="10" fill="#EEF3F8" stroke="#37474F" stroke-width="2"/>
+<text x="1076" y="664" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">AI THINKER ESP32-CAM</text>
+<text x="1076" y="685" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">esp32_camera.ino · STA</text>
+<text x="1076" y="706" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">HTTP :80 · MJPEG :81/stream</text>
+</g>
+<g id="ov2640"><title>OV2640 SENSOR</title>
+<rect class="box" x="1440" y="636" width="260" height="110" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="1456" y="664" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">OV2640 SENSOR</text>
+<text x="1456" y="685" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Integrated on ESP32-CAM</text>
+<text x="1456" y="706" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">QQVGA 160×120 · JPEG q25</text>
+</g>
+<g id="esp32-cam-mb"><title>ESP32-CAM-MB</title>
+<rect class="box" x="960" y="836" width="220" height="116" rx="10" fill="#F3FBF4" stroke="#1B5E20" stroke-width="2"/>
+<text x="976" y="864" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ESP32-CAM-MB</text>
+<text x="976" y="885" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">USB 5 V</text>
+<text x="976" y="906" font-size="14" font-weight="bold" text-anchor="start" fill="#1B5E20">CONFIRMED</text>
+</g>
+<g id="buck-converter"><title>BUCK CONVERTER</title>
+<rect class="box" x="1200" y="836" width="240" height="116" rx="10" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="1216" y="864" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">BUCK CONVERTER</text>
+<text x="1216" y="885" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Model &amp; input: TBD</text>
+<text x="1216" y="906" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">UNVERIFIED –</text>
+<text x="1216" y="927" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">TEST BEFORE USE</text>
+</g>
+<g id="dashboard-note"><title>Dashboard motor-control note</title>
+<rect class="box" x="300" y="800" width="560" height="168" rx="8" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="316" y="826" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">WHY THE DASHBOARD IS NOT ON THE BLUETOOTH PATH</text>
+<text x="316" y="850" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">dashboard/js/hardware.js sends motor commands only as HTTP requests</text>
+<text x="316" y="870" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">(GET /cmd?c=…, /speed?v=…). The primary firmware listens on Bluetooth</text>
+<text x="316" y="890" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Classic, so the dashboard drive pad stays in Preview Mode. It would</text>
+<text x="316" y="910" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">work only with wifi_motor_controller.ino, which is not yet paired.</text>
+</g>
+</g>
+<g id="layer-links" inkscape:groupmode="layer" inkscape:label="Links">
+<path class="wire" d="M542,254 L676,254" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"><title>Bluetooth Classic SPP</title></path>
+<path d="M602.0,221.0 L616.0,234.0 L609,241.0 L609,215.0 L616.0,222.0 L602.0,235.0" fill="none" stroke="#2E7D32" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="609" y="282" font-size="14" font-weight="bold" text-anchor="middle" fill="#2E7D32">Bluetooth SPP</text>
+<text x="609" y="300" font-size="14" font-weight="normal" text-anchor="middle" fill="#2E7D32">wireless</text>
+<path class="wire" d="M920,254 L1056,254" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-blue)"><title>6 GPIO control lines</title></path>
+<text x="988" y="244" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">6 GPIO wires</text>
+<text x="988" y="278" font-size="14" font-weight="normal" text-anchor="middle" fill="#1565C0">GPIO 25·26·27</text>
+<text x="988" y="296" font-size="14" font-weight="normal" text-anchor="middle" fill="#1565C0">GPIO 18·19·23</text>
+<path class="wire" d="M1300,254 L1436,254" fill="none" stroke="#EF6C00" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-orange)"><title>Motor outputs</title></path>
+<text x="1368" y="242" font-size="14" font-weight="bold" text-anchor="middle" fill="#EF6C00">OUT1–OUT4</text>
+<path class="wire" d="M800,392 L800,316" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-red)"><title>ESP32 logic power</title></path>
+<text x="812" y="360" font-size="14" font-weight="bold" text-anchor="start" fill="#D32F2F">5 V</text>
+<path class="wire" d="M1180,392 L1180,316" fill="none" stroke="#D32F2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8" marker-end="url(#arr-red)"><title>Motor power flow - UNVERIFIED</title></path>
+<text x="1194" y="360" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">VMS / GND</text>
+<path class="wire" d="M156,530 L270,530 L270,254 L296,254" fill="none" stroke="#757575" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-grey)"><title>User operates phone app</title></path>
+<text x="278" y="420" font-size="14" font-weight="bold" text-anchor="start" fill="#757575">operates</text>
+<path class="wire" d="M420,626 L420,340 L720,340 L720,316" fill="none" stroke="#757575" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8" marker-end="url(#arr-grey)"><title>Alternate HTTP control - not paired</title></path>
+<text x="436" y="372" font-size="14" font-weight="bold" text-anchor="start" fill="#757575">Alternate path — NOT PRIMARY</text>
+<text x="436" y="392" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Drive pad → HTTP /cmd (Wi-Fi)</text>
+<text x="436" y="412" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">needs wifi_motor_controller.ino</text>
+<text x="436" y="432" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">NOT PAIRED / UNVERIFIED</text>
+<path class="wire" d="M1440,691 L1304,691" fill="none" stroke="#6A1B9A" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-purple)"><title>Video: OV2640 to ESP32-CAM (internal DVP)</title></path>
+<text x="1372" y="679" font-size="14" font-weight="bold" text-anchor="middle" fill="#6A1B9A">internal DVP</text>
+<path class="wire" d="M1060,706 L924,706" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9"><title>Wi-Fi wireless link</title></path>
+<path class="wire" d="M1060,684 L928,684" fill="none" stroke="#6A1B9A" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-purple)"><title>MJPEG video data</title></path>
+<text x="992.0" y="672" font-size="14" font-weight="bold" text-anchor="middle" fill="#6A1B9A">MJPEG video</text>
+<text x="992.0" y="730" font-size="14" font-weight="bold" text-anchor="middle" fill="#2E7D32">Wi-Fi</text>
+<path class="wire" d="M680,706 L544,706" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9"><title>Wi-Fi wireless link</title></path>
+<path class="wire" d="M680,684 L548,684" fill="none" stroke="#6A1B9A" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-purple)"><title>MJPEG video data</title></path>
+<text x="612.0" y="672" font-size="14" font-weight="bold" text-anchor="middle" fill="#6A1B9A">MJPEG video</text>
+<text x="612.0" y="730" font-size="14" font-weight="bold" text-anchor="middle" fill="#2E7D32">Wi-Fi / LAN</text>
+<path class="wire" d="M300,700 L127,700 L127,614" fill="none" stroke="#6A1B9A" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-purple)"><title>User views live video</title></path>
+<text x="140" y="646" font-size="14" font-weight="bold" text-anchor="start" fill="#6A1B9A">views</text>
+<text x="140" y="664" font-size="14" font-weight="bold" text-anchor="start" fill="#6A1B9A">live video</text>
+<path class="wire" d="M1070,836 L1070,752" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-red)"><title>Camera power via MB - confirmed</title></path>
+<path class="wire" d="M1250,836 L1250,752" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8" marker-end="url(#arr-red)"><title>Camera power via buck - UNVERIFIED</title></path>
+<text x="1082" y="800" font-size="14" font-weight="bold" text-anchor="start" fill="#D32F2F">5 V</text>
+<text x="1262" y="800" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">5 V (UNVERIFIED)</text>
+</g>
+<g id="layer-legend" inkscape:groupmode="layer" inkscape:label="Legend">
+<rect class="box" x="24" y="1004" width="576" height="212" rx="4" fill="#FAFBFC" stroke="#1F2933" stroke-width="1.5"/>
+<text x="40" y="1030" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">LEGEND</text>
+<path class="legend-sample" d="M40.0,1062 L92.0,1062" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-blue)"></path>
+<text x="104.0" y="1067" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Control signal (GPIO wires)</text>
+<path class="legend-sample" d="M40.0,1099 L92.0,1099" fill="none" stroke="#D32F2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-red)"></path>
+<text x="104.0" y="1104" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Motor power flow</text>
+<path class="legend-sample" d="M40.0,1136 L92.0,1136" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-red)"></path>
+<text x="104.0" y="1141" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Camera / logic power flow</text>
+<path class="legend-sample" d="M40.0,1173 L92.0,1173" fill="none" stroke="#EF6C00" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-orange)"></path>
+<text x="104.0" y="1178" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Motor output</text>
+<path class="legend-sample" d="M312.0,1062 L364.0,1062" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"></path>
+<text x="376.0" y="1067" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Wireless link — NOT a wire</text>
+<path class="legend-sample" d="M312.0,1099 L364.0,1099" fill="none" stroke="#6A1B9A" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-purple)"></path>
+<text x="376.0" y="1104" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Video data flow</text>
+<path class="legend-sample" d="M312.0,1136 L364.0,1136" fill="none" stroke="#757575" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-grey)"></path>
+<text x="376.0" y="1141" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">User interaction</text>
+<path class="legend-sample" d="M312.0,1173 L364.0,1173" fill="none" stroke="#757575" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"></path>
+<text x="376.0" y="1178" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Dashed = UNVERIFIED / not paired</text>
+</g>
+<g id="layer-notes" inkscape:groupmode="layer" inkscape:label="Verification notes">
+<rect class="box" x="612" y="1004" width="688" height="212" rx="4" fill="#FAFBFC" stroke="#1F2933" stroke-width="1.5"/>
+<text x="628" y="1030" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">COMMUNICATION SUMMARY</text>
+<text x="628" y="1054" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#1565C0">CONTROL:</tspan><tspan font-weight="normal" fill="#1F2933"> phone app → Bluetooth SPP “RC_CAR” → ESP32-WROOM → GPIO → L298N → motors.</tspan></text>
+<text x="628" y="1077" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#6A1B9A">VIDEO:</tspan><tspan font-weight="normal" fill="#1F2933"> OV2640 → ESP32-CAM → Wi-Fi → router → browser (MJPEG :81/stream).</tspan></text>
+<text x="628" y="1100" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#C62828">POWER:</tspan><tspan font-weight="normal" fill="#1F2933"> ESP32-CAM-MB USB confirmed; buck UNVERIFIED – TEST BEFORE USE; motor battery TBD.</tspan></text>
+<text x="628" y="1123" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">DASHBOARD:</tspan><tspan font-weight="normal" fill="#1F2933"> drive pad is HTTP-only — not connected to the Bluetooth firmware.</tspan></text>
+</g>
+<g id="layer-titleblock" inkscape:groupmode="layer" inkscape:label="Title block">
+<rect class="box" x="1312" y="1004" width="418" height="212" rx="0" fill="#FFFFFF" stroke="#1F2933" stroke-width="1.5"/>
+<text x="1324" y="1027.6666666666665" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">ROBOTICS MONITORING SYSTEM</text>
+<line x1="1312" y1="1039.3333333333333" x2="1730" y2="1039.3333333333333" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1062.0" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">DRAWING  </tspan><tspan font-weight="normal" fill="#1F2933">Fig. 4 — Communication Architecture</tspan></text>
+<line x1="1312" y1="1074.6666666666667" x2="1730" y2="1074.6666666666667" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1097.3333333333335" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">FILE  </tspan><tspan font-weight="normal" fill="#1F2933">system_communication_architecture.svg</tspan></text>
+<line x1="1312" y1="1110.0" x2="1730" y2="1110.0" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1132.6666666666667" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">SOURCE  </tspan><tspan font-weight="normal" fill="#1F2933">firmware/*.ino · dashboard/js/hardware.js</tspan></text>
+<line x1="1312" y1="1145.3333333333333" x2="1730" y2="1145.3333333333333" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1168.0" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">REV / DATE  </tspan><tspan font-weight="normal" fill="#1F2933">1.0  ·  2026-12-22  ·  Sheet 4 of 4</tspan></text>
+<line x1="1312" y1="1180.6666666666667" x2="1730" y2="1180.6666666666667" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1203.3333333333335" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">STATUS  </tspan><tspan font-weight="normal" fill="#1F2933">BT &amp; Wi-Fi paths independent</tspan></text>
+</g>
+</svg>

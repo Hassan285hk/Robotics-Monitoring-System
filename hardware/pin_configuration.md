@@ -91,8 +91,10 @@ These are **onboard internal traces** between the ESP32 chip and the OV2640 came
 | Controller power | USB or regulated `5 V` | ESP32-WROOM | **Exact field source TBD** |
 | Ground reference | ESP32-WROOM `GND` | L298N `GND` | **Electrically required** |
 
-Visual diagrams:
-- [`circuit_diagram/motor_controller_circuit.png`](circuit_diagram/motor_controller_circuit.png) (editable: [`.svg`](circuit_diagram/motor_controller_circuit.svg))
-- [`circuit_diagram/camera_power_circuit.png`](circuit_diagram/camera_power_circuit.png) (editable: [`.svg`](circuit_diagram/camera_power_circuit.svg))
-- [`circuit_diagram/complete_circuit.png`](circuit_diagram/complete_circuit.png) (editable: [`.svg`](circuit_diagram/complete_circuit.svg))
-- [`circuit_diagram/system_architecture.png`](circuit_diagram/system_architecture.png) (editable: [`.svg`](circuit_diagram/system_architecture.svg))
+Visual diagrams (300 DPI PNG, editable SVG). Full pin-to-pin wiring tables: [`diagrams/README.md`](diagrams/README.md)
+- Fig. 1 — [`diagrams/motor_controller_circuit.png`](diagrams/motor_controller_circuit.png) (editable: [`.svg`](diagrams/motor_controller_circuit.svg))
+- Fig. 2 — [`diagrams/esp32_camera_circuit.png`](diagrams/esp32_camera_circuit.png) (editable: [`.svg`](diagrams/esp32_camera_circuit.svg))
+- Fig. 3 — [`diagrams/complete_hardware_wiring.png`](diagrams/complete_hardware_wiring.png) (editable: [`.svg`](diagrams/complete_hardware_wiring.svg))
+- Fig. 4 — [`diagrams/system_communication_architecture.png`](diagrams/system_communication_architecture.png) (editable: [`.svg`](diagrams/system_communication_architecture.svg))
+
+![Figure 1 — ESP32-WROOM Motor Controller Circuit](diagrams/motor_controller_circuit.png)

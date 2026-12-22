@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="1754" height="1240" viewBox="0 0 1754 1240" font-family="Arial, Helvetica, 'Segoe UI', sans-serif">
+<title>Figure 2 - AI Thinker ESP32-CAM Circuit (Robotics Monitoring System)</title>
+<desc>AI Thinker ESP32-CAM powered from the ESP32-CAM-MB USB programmer (confirmed). Buck converter feed is UNVERIFIED and drawn dashed. OV2640 connects through onboard traces. Video is streamed over Wi-Fi (HTTP port 80 page, MJPEG port 81 /stream).</desc>
+<defs>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D32F2F"/></marker>
+<marker id="arr-black" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#212121"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EF6C00"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A1B9A"/></marker>
+<marker id="arr-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#757575"/></marker>
+<marker id="arr-bus" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#90A4AE"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFF5F5"/><line x1="0" y1="0" x2="0" y2="10" stroke="#FFD6D6" stroke-width="4"/></pattern>
+</defs>
+<g id="layer-frame" inkscape:groupmode="layer" inkscape:label="Frame &amp; title">
+<rect x="0" y="0" width="1754" height="1240" fill="#FFFFFF"/>
+<rect x="12" y="12" width="1730" height="1216" fill="none" stroke="#1F2933" stroke-width="2.5"/>
+<text x="40" y="58" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2933">Figure 2 — AI Thinker ESP32-CAM Circuit</text>
+<text x="40" y="90" font-size="16" font-weight="normal" text-anchor="start" fill="#52606D">Separate camera board · integrated OV2640 · 5 V power input · Wi-Fi live MJPEG stream   |   Source: firmware/esp32_camera/esp32_camera.ino</text>
+<text x="1714" y="58" font-size="16" font-weight="bold" text-anchor="end" fill="#52606D">ROBOTICS MONITORING SYSTEM</text>
+<line x1="24" y1="106" x2="1730" y2="106" stroke="#1F2933" stroke-width="1.5"/>
+</g>
+<g id="layer-components" inkscape:groupmode="layer" inkscape:label="Components">
+<g id="buck-input"><title>Buck converter input supply - UNVERIFIED</title>
+<rect class="box" x="60" y="140" width="320" height="100" rx="8" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="76" y="166" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">BUCK INPUT SUPPLY</text>
+<text x="76" y="188" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Battery / source &amp; voltage: TBD</text>
+<text x="76" y="210" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">May be the motor battery — UNVERIFIED</text>
+</g>
+<g id="buck-converter"><title>Buck converter - UNVERIFIED</title>
+<rect class="box" x="60" y="330" width="320" height="210" rx="8" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="130" y="352" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">IN+</text>
+<text x="200" y="352" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">IN−</text>
+<text x="76" y="384" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">BUCK CONVERTER (DC-DC step-down)</text>
+<text x="76" y="406" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Model / input range / current: TBD</text>
+<text x="76" y="428" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Set &amp; measure 5.0 V before connecting</text>
+<text x="368" y="460" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT+</text>
+<text x="368" y="510" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT−</text>
+<path d="M90,500 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0" fill="none" stroke="#52606D" stroke-width="2.5"/>
+<text x="90" y="528" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">L (switching regulator)</text>
+</g>
+<rect class="box" x="60" y="568" width="440" height="96" rx="6" fill="url(#hatch)" stroke="#C62828" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="74" y="592" font-size="16" font-weight="bold" text-anchor="start" fill="#C62828">⚠ UNVERIFIED – TEST BEFORE USE</text>
+<text x="74" y="614" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Buck OUT+ → ESP32-CAM 5V, OUT− → GND: not yet tested.</text>
+<text x="74" y="634" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Measure 5.0 V and check for brownout resets first.</text>
+<g id="esp32-cam-mb"><title>ESP32-CAM-MB USB programmer - confirmed power source</title>
+<rect class="box" x="60" y="700" width="380" height="200" rx="8" fill="#F3FBF4" stroke="#1B5E20" stroke-width="2"/>
+<text x="76" y="728" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">ESP32-CAM-MB USB PROGRAMMER</text>
+<text x="76" y="751" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">USB 5 V → ESP32-CAM 5V / GND</text>
+<text x="76" y="774" font-size="14" font-weight="bold" text-anchor="start" fill="#1B5E20">CONFIRMED WORKING (bench &amp; flashing)</text>
+<text x="428" y="805" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GND</text>
+<text x="428" y="845" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">5V</text>
+<text x="76" y="868" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">ESP32-CAM plugs onto the MB headers;</text>
+<text x="76" y="888" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">MB also provides USB-UART for flashing</text>
+</g>
+<g id="esp32-cam"><title>AI Thinker ESP32-CAM board</title>
+<rect x="770" y="240" width="40" height="62" rx="2" fill="#FFCC80" stroke="#E65100" stroke-width="1.5"/>
+<line x1="780" y1="242" x2="780" y2="300" stroke="#E65100" stroke-width="1"/>
+<line x1="790" y1="242" x2="790" y2="300" stroke="#E65100" stroke-width="1"/>
+<line x1="800" y1="242" x2="800" y2="300" stroke="#E65100" stroke-width="1"/>
+<rect x="730" y="140" width="120" height="102" rx="6" fill="#263238" stroke="#000000" stroke-width="2"/>
+<circle cx="790" cy="182" r="30" fill="#37474F" stroke="#90A4AE" stroke-width="3"/><circle cx="790" cy="182" r="14" fill="#1A237E" stroke="#B0BEC5" stroke-width="2"/>
+<text x="790" y="233" font-size="14" font-weight="bold" text-anchor="middle" fill="#FFFFFF">OV2640</text>
+<text x="718" y="186" font-size="15" font-weight="bold" text-anchor="end" fill="#1F2933">OV2640 camera</text>
+<text x="718" y="206" font-size="14" font-weight="normal" text-anchor="end" fill="#52606D">integrated · FPC ribbon</text>
+<rect class="box" x="640" y="300" width="300" height="580" rx="12" fill="#EEF3F8" stroke="#37474F" stroke-width="2.5"/>
+<rect x="668" y="318" width="196" height="116" rx="4" fill="#CFD8DC" stroke="#546E7A" stroke-width="2"/>
+<text x="766" y="358" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2933">ESP32 SoC</text>
+<text x="766" y="380" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2933">PSRAM (detected in test log)</text>
+<text x="766" y="402" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2933">Wi-Fi 2.4 GHz · STA mode</text>
+<path d="M878,340 L878.0,316 L882.0,316 L882.0,340 L886.0,340 L886.0,316 L890.0,316 L890.0,340 L894.0,340 L894.0,316 L898.0,316 L898.0,340 L902.0,340 L902.0,316 L906.0,316 L906.0,340 L910.0,340 L910.0,316 L914.0,316 L914.0,340 L918.0,340 L918.0,316 L922.0,316 L922.0,340 L926.0,340" fill="none" stroke="#B8860B" stroke-width="2"/>
+<text x="790" y="470" font-size="18" font-weight="bold" text-anchor="middle" fill="#1F2933">AI Thinker ESP32-CAM</text>
+<text x="790" y="492" font-size="14" font-weight="normal" text-anchor="middle" fill="#C62828">Separate board · no wire to WROOM</text>
+<text x="790" y="514" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">microSD &amp; flash LED: not used</text>
+<text x="790" y="612" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">Used pins: 5V, GND</text>
+<text x="790" y="632" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">Unused pins shown grey</text>
+<rect x="634" y="554" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="654" y="565" font-size="15" font-weight="normal" text-anchor="start" fill="#9AA5B1">IO4</text>
+<rect x="634" y="594" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="654" y="605" font-size="15" font-weight="normal" text-anchor="start" fill="#9AA5B1">IO2</text>
+<rect x="634" y="634" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="654" y="645" font-size="15" font-weight="normal" text-anchor="start" fill="#9AA5B1">IO14</text>
+<rect x="634" y="674" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="654" y="685" font-size="15" font-weight="normal" text-anchor="start" fill="#9AA5B1">IO15</text>
+<rect x="634" y="714" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="654" y="725" font-size="15" font-weight="normal" text-anchor="start" fill="#9AA5B1">IO13</text>
+<rect x="634" y="754" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="654" y="765" font-size="15" font-weight="normal" text-anchor="start" fill="#9AA5B1">IO12</text>
+<rect x="634" y="794" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="654" y="805" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">GND</text>
+<rect x="634" y="834" width="12" height="12" fill="#FFFFFF" stroke="#D32F2F" stroke-width="2"/>
+<text x="654" y="845" font-size="15" font-weight="bold" text-anchor="start" fill="#D32F2F">5V</text>
+<rect x="934" y="554" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="565" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">GND</text>
+<rect x="934" y="594" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="605" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">U0T</text>
+<rect x="934" y="634" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="645" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">U0R</text>
+<rect x="934" y="674" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="685" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">VCC</text>
+<rect x="934" y="714" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="725" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">GND</text>
+<rect x="934" y="754" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="765" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">IO0</text>
+<rect x="934" y="794" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="805" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">IO16</text>
+<rect x="934" y="834" width="12" height="12" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="2"/>
+<text x="926" y="845" font-size="15" font-weight="normal" text-anchor="end" fill="#9AA5B1">3V3</text>
+</g>
+<g id="wifi-router"><title>Wi-Fi router / hotspot</title>
+<rect class="box" x="1090" y="126" width="310" height="98" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<g class="wifi-icon"><circle cx="1120" cy="182" r="3.5" fill="#2E7D32"/><path d="M1113.25,176.06 A9,9 0 0 1 1126.75,176.06" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M1108.0,171.44 A16,16 0 0 1 1132.0,171.44" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M1102.75,166.82 A23,23 0 0 1 1137.25,166.82" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/></g>
+<text x="1152" y="154" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">Wi-Fi ROUTER / HOTSPOT</text>
+<text x="1152" y="176" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">2.4 GHz · ESP32-CAM in STA mode</text>
+<text x="1152" y="198" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">DHCP IP (test: 50.0.0.40)</text>
+</g>
+<g id="browser"><title>Browser dashboard</title>
+<rect class="box" x="1470" y="120" width="256" height="150" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="1486" y="146" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">BROWSER / DASHBOARD</text>
+<text x="1486" y="169" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Page: http://&lt;IP&gt;/  (port 80)</text>
+<text x="1486" y="192" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Stream: http://&lt;IP&gt;:81/stream</text>
+<text x="1486" y="215" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">MJPEG · 160×120 · JPEG q25</text>
+<text x="1486" y="238" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">or RC DRIVE (dashboard/)</text>
+</g>
+<g id="internal-dvp"><title>Internal OV2640 to ESP32 connections</title>
+<rect class="box" x="1030" y="300" width="696" height="580" rx="8" fill="#FAFBFC" stroke="#90A4AE" stroke-width="1.5"/>
+<text x="1048" y="330" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">INTERNAL OV2640 ↔ ESP32 CONNECTIONS</text>
+<text x="1048" y="352" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">Onboard traces / FPC connector — no user wiring  (esp32_camera.ino)</text>
+<text x="1048" y="384" font-size="14" font-weight="bold" text-anchor="start" fill="#52606D">Firmware macro</text>
+<text x="1300" y="384" font-size="14" font-weight="bold" text-anchor="middle" fill="#52606D">GPIO</text>
+<text x="1370" y="384" font-size="14" font-weight="bold" text-anchor="start" fill="#52606D">Function</text>
+<line x1="1042" y1="393" x2="1714" y2="393" stroke="#90A4AE" stroke-width="1.5"/>
+<rect x="1042" y="399" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="418" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">PWDN_GPIO_NUM</text>
+<text x="1300" y="418" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">32</text>
+<text x="1370" y="418" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Camera power-down</text>
+<text x="1048" y="446" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">RESET_GPIO_NUM</text>
+<text x="1300" y="446" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">−1</text>
+<text x="1370" y="446" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Not connected (software reset)</text>
+<rect x="1042" y="455" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="474" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">XCLK_GPIO_NUM</text>
+<text x="1300" y="474" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">0</text>
+<text x="1370" y="474" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Master clock, 20 MHz</text>
+<text x="1048" y="502" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">SIOD_GPIO_NUM</text>
+<text x="1300" y="502" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">26</text>
+<text x="1370" y="502" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">SCCB data (SDA)</text>
+<rect x="1042" y="511" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="530" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">SIOC_GPIO_NUM</text>
+<text x="1300" y="530" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">27</text>
+<text x="1370" y="530" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">SCCB clock (SCL)</text>
+<text x="1048" y="558" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y9_GPIO_NUM</text>
+<text x="1300" y="558" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">35</text>
+<text x="1370" y="558" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D7</text>
+<rect x="1042" y="567" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="586" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y8_GPIO_NUM</text>
+<text x="1300" y="586" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">34</text>
+<text x="1370" y="586" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D6</text>
+<text x="1048" y="614" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y7_GPIO_NUM</text>
+<text x="1300" y="614" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">39</text>
+<text x="1370" y="614" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D5</text>
+<rect x="1042" y="623" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="642" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y6_GPIO_NUM</text>
+<text x="1300" y="642" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">36</text>
+<text x="1370" y="642" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D4</text>
+<text x="1048" y="670" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y5_GPIO_NUM</text>
+<text x="1300" y="670" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">21</text>
+<text x="1370" y="670" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D3</text>
+<rect x="1042" y="679" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="698" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y4_GPIO_NUM</text>
+<text x="1300" y="698" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">19</text>
+<text x="1370" y="698" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D2</text>
+<text x="1048" y="726" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y3_GPIO_NUM</text>
+<text x="1300" y="726" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">18</text>
+<text x="1370" y="726" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D1</text>
+<rect x="1042" y="735" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="754" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Y2_GPIO_NUM</text>
+<text x="1300" y="754" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">5</text>
+<text x="1370" y="754" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Data D0</text>
+<text x="1048" y="782" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">VSYNC_GPIO_NUM</text>
+<text x="1300" y="782" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">25</text>
+<text x="1370" y="782" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Vertical sync</text>
+<rect x="1042" y="791" width="672" height="28" rx="0" fill="#EEF2F5" stroke="none"/>
+<text x="1048" y="810" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">HREF_GPIO_NUM</text>
+<text x="1300" y="810" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">23</text>
+<text x="1370" y="810" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Horizontal reference</text>
+<text x="1048" y="838" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">PCLK_GPIO_NUM</text>
+<text x="1300" y="838" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0">22</text>
+<text x="1370" y="838" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Pixel clock</text>
+</g>
+</g>
+<g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires">
+<path class="wire" d="M440,840 L634,840" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>MB 5V to ESP32-CAM 5V (confirmed)</title></path>
+<path class="wire" d="M440,800 L634,800" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>MB GND to ESP32-CAM GND (confirmed)</title></path>
+<path class="wire" d="M130,240 L130,330" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Supply + to buck IN+ - UNVERIFIED</title></path>
+<path class="wire" d="M200,240 L200,330" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Supply - to buck IN- - UNVERIFIED</title></path>
+<path class="wire" d="M380,455 L565,455 L565,791 A9,9 0 0 1 565,809 L565,840" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Buck OUT+ to ESP32-CAM 5V - UNVERIFIED</title></path>
+<path d="M565,787 L565,791 A9,9 0 0 1 565,809 L565,813" fill="none" stroke="#D32F2F" stroke-width="3"/>
+<path class="wire" d="M380,505 L520,505 L520,800" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Buck OUT- to ESP32-CAM GND - UNVERIFIED</title></path>
+<path class="leader" d="M500,616 L520,616" fill="none" stroke="#C62828" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"></path>
+<circle cx="565" cy="840" r="6" fill="#D32F2F"/>
+<circle cx="520" cy="800" r="6" fill="#212121"/>
+<path class="wire" d="M882,380 L1022,380" fill="none" stroke="#90A4AE" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt" marker-start="url(#arr-bus)" marker-end="url(#arr-bus)"><title>Internal DVP / SCCB camera bus</title></path>
+<text x="982" y="364" font-size="14" font-weight="bold" text-anchor="middle" fill="#52606D">DVP</text>
+</g>
+<g id="layer-wireless" inkscape:groupmode="layer" inkscape:label="Wireless links">
+<g class="wifi-icon"><circle cx="902" cy="296" r="3.5" fill="#2E7D32"/><path d="M895.25,290.06 A9,9 0 0 1 908.75,290.06" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M890.0,285.44 A16,16 0 0 1 914.0,285.44" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M884.75,280.82 A23,23 0 0 1 919.25,280.82" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/></g>
+<path class="wire" d="M912,258 L1088,196" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"><title>Wi-Fi (wireless)</title></path>
+<text x="984" y="208" font-size="15" font-weight="bold" text-anchor="middle" fill="#2E7D32">Wi-Fi</text>
+<path class="wire" d="M1402,175 L1466,175" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"><title>HTTP / MJPEG to browser</title></path>
+<text x="1434" y="162" font-size="14" font-weight="bold" text-anchor="middle" fill="#2E7D32">MJPEG</text>
+</g>
+<g id="layer-legend" inkscape:groupmode="layer" inkscape:label="Legend">
+<rect class="box" x="24" y="1004" width="576" height="212" rx="4" fill="#FAFBFC" stroke="#1F2933" stroke-width="1.5"/>
+<text x="40" y="1030" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">LEGEND</text>
+<path class="legend-sample" d="M40.0,1062 L92.0,1062" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1067" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Positive power (+)</text>
+<path class="legend-sample" d="M40.0,1099 L92.0,1099" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1104" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Ground (GND)</text>
+<path class="legend-sample" d="M40.0,1136 L92.0,1136" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"></path>
+<text x="104.0" y="1141" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Wireless link — NOT a wire</text>
+<path class="legend-sample" d="M40.0,1173 L92.0,1173" fill="none" stroke="#90A4AE" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1178" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Internal camera bus (onboard)</text>
+<path class="legend-sample" d="M312.0,1062 L364.0,1062" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"></path>
+<text x="376.0" y="1067" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Dashed = UNVERIFIED</text>
+<line x1="312.0" y1="1099" x2="364.0" y2="1099" stroke="#212121" stroke-width="3"/><line x1="338.0" y1="1099" x2="338.0" y2="1113" stroke="#212121" stroke-width="3"/>
+<circle cx="338.0" cy="1099" r="6" fill="#212121"/>
+<text x="376.0" y="1104" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Junction (connected)</text>
+<line x1="312.0" y1="1136" x2="364.0" y2="1136" stroke="#212121" stroke-width="3"/>
+<path d="M338.0,1121 L338.0,1127 A9,9 0 0 1 338.0,1145 L338.0,1151" fill="none" stroke="#D32F2F" stroke-width="3"/>
+<text x="376.0" y="1141" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Crossing, no connection</text>
+</g>
+<g id="layer-notes" inkscape:groupmode="layer" inkscape:label="Verification notes">
+<rect class="box" x="612" y="1004" width="688" height="212" rx="4" fill="#FAFBFC" stroke="#1F2933" stroke-width="1.5"/>
+<text x="628" y="1030" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">VERIFICATION STATUS</text>
+<text x="628" y="1054" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#1B5E20">VERIFIED:</tspan><tspan font-weight="normal" fill="#1F2933"> camera GPIO map in esp32_camera.ino (onboard, no user wiring); ESP32-CAM</tspan></text>
+<text x="628" y="1073" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">powered through the ESP32-CAM-MB USB programmer — confirmed working.</text>
+<text x="628" y="1096" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#C62828">UNVERIFIED – TEST BEFORE USE:</tspan><tspan font-weight="normal" fill="#1F2933"> buck OUT+/OUT− → ESP32-CAM 5V/GND; buck model, input</tspan></text>
+<text x="628" y="1115" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">source and current rating TBD. Use one 5 V source at a time (recommended, not tested).</text>
+<text x="628" y="1138" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#1565C0">NOTE:</tspan><tspan font-weight="normal" fill="#1F2933"> header order follows the standard AI Thinker pinout — confirm on your board's</tspan></text>
+<text x="628" y="1157" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">silkscreen. Firmware: QQVGA 160×120, JPEG q25, XCLK 20 MHz, HTTP :80, MJPEG :81/stream.</text>
+</g>
+<g id="layer-titleblock" inkscape:groupmode="layer" inkscape:label="Title block">
+<rect class="box" x="1312" y="1004" width="418" height="212" rx="0" fill="#FFFFFF" stroke="#1F2933" stroke-width="1.5"/>
+<text x="1324" y="1027.6666666666665" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">ROBOTICS MONITORING SYSTEM</text>
+<line x1="1312" y1="1039.3333333333333" x2="1730" y2="1039.3333333333333" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1062.0" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">DRAWING  </tspan><tspan font-weight="normal" fill="#1F2933">Fig. 2 — ESP32-CAM Circuit</tspan></text>
+<line x1="1312" y1="1074.6666666666667" x2="1730" y2="1074.6666666666667" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1097.3333333333335" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">FILE  </tspan><tspan font-weight="normal" fill="#1F2933">esp32_camera_circuit.svg</tspan></text>
+<line x1="1312" y1="1110.0" x2="1730" y2="1110.0" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1132.6666666666667" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">SOURCE  </tspan><tspan font-weight="normal" fill="#1F2933">esp32_camera.ino · components.md</tspan></text>
+<line x1="1312" y1="1145.3333333333333" x2="1730" y2="1145.3333333333333" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1168.0" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">REV / DATE  </tspan><tspan font-weight="normal" fill="#1F2933">1.0  ·  2026-12-22  ·  Sheet 2 of 4</tspan></text>
+<line x1="1312" y1="1180.6666666666667" x2="1730" y2="1180.6666666666667" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1203.3333333333335" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">STATUS  </tspan><tspan font-weight="normal" fill="#1F2933">MB power confirmed · buck UNVERIFIED</tspan></text>
+</g>
+</svg>

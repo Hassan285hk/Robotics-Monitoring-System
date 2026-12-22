@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="1754" height="1240" viewBox="0 0 1754 1240" font-family="Arial, Helvetica, 'Segoe UI', sans-serif">
+<title>Figure 3 - Complete Hardware Wiring Diagram (Robotics Monitoring System)</title>
+<desc>Subsystem A: ESP32-WROOM to L298N to DC motors, controlled over Bluetooth Classic. Subsystem B: AI Thinker ESP32-CAM streaming over Wi-Fi. Grounds are common only if one battery feeds both - UNVERIFIED.</desc>
+<defs>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D32F2F"/></marker>
+<marker id="arr-black" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#212121"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EF6C00"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A1B9A"/></marker>
+<marker id="arr-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#757575"/></marker>
+<marker id="arr-bus" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#90A4AE"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFF5F5"/><line x1="0" y1="0" x2="0" y2="10" stroke="#FFD6D6" stroke-width="4"/></pattern>
+</defs>
+<g id="layer-frame" inkscape:groupmode="layer" inkscape:label="Frame &amp; title">
+<rect x="0" y="0" width="1754" height="1240" fill="#FFFFFF"/>
+<rect x="12" y="12" width="1730" height="1216" fill="none" stroke="#1F2933" stroke-width="2.5"/>
+<text x="40" y="58" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2933">Figure 3 — Complete Hardware Wiring Diagram</text>
+<text x="40" y="90" font-size="16" font-weight="normal" text-anchor="start" fill="#52606D">Two independent subsystems on two separate ESP32 boards — no physical wire between ESP32-WROOM and ESP32-CAM</text>
+<text x="1714" y="58" font-size="16" font-weight="bold" text-anchor="end" fill="#52606D">ROBOTICS MONITORING SYSTEM</text>
+<line x1="24" y1="106" x2="1730" y2="106" stroke="#1F2933" stroke-width="1.5"/>
+</g>
+<g id="layer-panels" inkscape:groupmode="layer" inkscape:label="Subsystem panels">
+<rect class="box" x="30" y="118" width="970" height="872" rx="10" fill="#F7FAFE" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="50" y="146" font-size="17" font-weight="bold" text-anchor="start" fill="#1565C0">SUBSYSTEM A — MOTOR CONTROL  ·  Bluetooth Classic</text>
+<rect class="box" x="1040" y="118" width="684" height="872" rx="10" fill="#F6FBF6" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="1060" y="146" font-size="17" font-weight="bold" text-anchor="start" fill="#2E7D32">SUBSYSTEM B — VIDEO MONITORING  ·  Wi-Fi</text>
+<text x="1026" y="554" font-size="15" font-weight="bold" text-anchor="middle" fill="#52606D" transform="rotate(-90 1026 554)">NO PHYSICAL WIRE BETWEEN ESP32-WROOM AND ESP32-CAM</text>
+</g>
+<g id="layer-components" inkscape:groupmode="layer" inkscape:label="Components">
+<g id="bt-controller"><title>Bluetooth controller</title>
+<rect class="box" x="80" y="164" width="240" height="76" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<rect x="94" y="180" width="24" height="42" rx="4" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/><rect x="98" y="186" width="16" height="26" fill="#C8E6C9"/><circle cx="106" cy="217" r="2" fill="#1F2933"/>
+<text x="130" y="196" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">Bluetooth controller</text>
+<text x="130" y="218" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">Phone + serial RC app</text>
+</g>
+<g id="esp32-wroom"><title>ESP32-WROOM DevKit</title>
+<rect class="box" x="80" y="300" width="240" height="470" rx="12" fill="#EEF3F8" stroke="#37474F" stroke-width="2.5"/>
+<rect x="112" y="312" width="176" height="72" rx="4" fill="#CFD8DC" stroke="#546E7A" stroke-width="2"/>
+<path d="M124,334 L124.0,318 L136.66666666666666,318 L136.66666666666666,334 L149.33333333333334,334 L149.33333333333334,318 L162.0,318 L162.0,334 L174.66666666666669,334 L174.66666666666666,318 L187.33333333333331,318 L187.33333333333331,334 L200.0,334 L200.0,318 L212.66666666666666,318 L212.66666666666666,334 L225.33333333333334,334 L225.33333333333331,318 L237.99999999999997,318 L237.99999999999997,334 L250.66666666666666,334 L250.66666666666666,318 L263.3333333333333,318 L263.3333333333333,334 L276.0,334" fill="none" stroke="#B8860B" stroke-width="2"/>
+<text x="200" y="366" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">ESP32-WROOM-32</text>
+<text x="200" y="410" font-size="16" font-weight="bold" text-anchor="middle" fill="#1F2933">ESP32-WROOM DevKit</text>
+<text x="200" y="430" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">Motor controller</text>
+<rect x="314" y="464" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="475" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GPIO25</text>
+<rect x="314" y="504" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="515" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GPIO26</text>
+<rect x="314" y="544" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="555" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GPIO27</text>
+<rect x="314" y="594" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="605" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GPIO18</text>
+<rect x="314" y="634" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="645" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GPIO19</text>
+<rect x="314" y="674" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="685" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GPIO23</text>
+<rect x="314" y="729" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="306" y="740" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GND</text>
+<rect x="178" y="762" width="44" height="14" rx="2" fill="#9E9E9E" stroke="#616161" stroke-width="1.5"/>
+</g>
+<g id="l298n"><title>L298N motor driver</title>
+<rect class="box" x="560" y="300" width="240" height="470" rx="12" fill="#FFF4F1" stroke="#8E2A1E" stroke-width="2.5"/>
+<rect x="630" y="314" width="100" height="62" rx="3" fill="#B0BEC5" stroke="#607D8B" stroke-width="2"/>
+<line x1="640" y1="318" x2="640" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="650" y1="318" x2="650" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="660" y1="318" x2="660" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="670" y1="318" x2="670" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="680" y1="318" x2="680" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="690" y1="318" x2="690" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="700" y1="318" x2="700" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="710" y1="318" x2="710" y2="372" stroke="#78909C" stroke-width="2"/>
+<line x1="720" y1="318" x2="720" y2="372" stroke="#78909C" stroke-width="2"/>
+<text x="680" y="404" font-size="20" font-weight="bold" text-anchor="middle" fill="#1F2933">L298N</text>
+<text x="680" y="424" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">Dual H-bridge</text>
+<rect x="554" y="464" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="574" y="475" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ENA</text>
+<rect x="554" y="504" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="574" y="515" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">IN1</text>
+<rect x="554" y="544" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="574" y="555" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">IN2</text>
+<rect x="554" y="594" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="574" y="605" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">IN3</text>
+<rect x="554" y="634" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="574" y="645" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">IN4</text>
+<rect x="554" y="674" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="574" y="685" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ENB</text>
+<circle cx="616" cy="470" r="4" fill="#1F2933"/><circle cx="630" cy="470" r="4" fill="#1F2933"/>
+<text x="638" y="475" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">jumper off</text>
+<circle cx="616" cy="680" r="4" fill="#1F2933"/><circle cx="630" cy="680" r="4" fill="#1F2933"/>
+<text x="638" y="685" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">jumper off</text>
+<rect x="792" y="457" width="16" height="26" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="800" cy="470" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="786" y="475" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT1</text>
+<rect x="792" y="507" width="16" height="26" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="800" cy="520" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="786" y="525" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT2</text>
+<rect x="792" y="597" width="16" height="26" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="800" cy="610" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="786" y="615" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT3</text>
+<rect x="792" y="647" width="16" height="26" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="800" cy="660" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="786" y="665" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT4</text>
+<circle cx="580" cy="725" r="4" fill="#C62828"/><circle cx="594" cy="725" r="4" fill="#C62828"/>
+<rect x="572" y="717" width="30" height="16" rx="3" fill="none" stroke="#C62828" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="604" y="730" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">5V-EN: UNVERIFIED</text>
+<rect x="597" y="762" width="26" height="16" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="610" cy="770" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="610" y="757" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">+5V</text>
+<rect x="667" y="762" width="26" height="16" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="680" cy="770" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="680" y="757" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">GND</text>
+<rect x="737" y="762" width="26" height="16" rx="2" fill="#4FC3F7" stroke="#0277BD" stroke-width="1.5"/><circle cx="750" cy="770" r="4" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<text x="750" y="757" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">VMS</text>
+</g>
+<g id="motor-m1"><title>M1 steering motor</title>
+<circle cx="892" cy="495" r="38" fill="#FFFFFF" stroke="#1F2933" stroke-width="3"/>
+<text x="892" y="504" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2933">M</text>
+</g>
+<text x="892" y="445" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">M1 Steering</text>
+<text x="892" y="552" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">Ch A · rating TBD</text>
+<g id="motor-m2"><title>M2 drive motor(s)</title>
+<circle cx="892" cy="635" r="38" fill="#FFFFFF" stroke="#1F2933" stroke-width="3"/>
+<text x="892" y="644" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2933">M</text>
+</g>
+<text x="892" y="585" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">M2 Drive (count TBD)</text>
+<text x="892" y="692" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">Ch B · rating TBD</text>
+<g id="motor-supply"><title>Motor supply - UNVERIFIED</title>
+<rect class="box" x="760" y="820" width="232" height="140" rx="8" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<g class="battery-symbol"><line x1="800" y1="840" x2="800" y2="852" stroke="#1F2933" stroke-width="2"/><line x1="784" y1="852" x2="816" y2="852" stroke="#1F2933" stroke-width="3"/><line x1="792" y1="860" x2="808" y2="860" stroke="#1F2933" stroke-width="5"/><line x1="784" y1="868" x2="816" y2="868" stroke="#1F2933" stroke-width="3"/><line x1="792" y1="876" x2="808" y2="876" stroke="#1F2933" stroke-width="5"/><line x1="800" y1="876" x2="800" y2="888" stroke="#1F2933" stroke-width="2"/></g>
+<path d="M800,888 L800,910 L760,910" fill="none" stroke="#1F2933" stroke-width="2"/>
+<text x="826" y="848" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">MOTOR SUPPLY</text>
+<text x="826" y="869" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Battery spec: TBD</text>
+<text x="826" y="890" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">UNVERIFIED –</text>
+<text x="826" y="911" font-size="14" font-weight="normal" text-anchor="start" fill="#C62828">VERIFY BEFORE</text>
+<text x="826" y="932" font-size="14" font-weight="normal" text-anchor="start" fill="#C62828">WIRING</text>
+</g>
+<g id="esp32-power"><title>ESP32 logic power</title>
+<rect class="box" x="80" y="820" width="240" height="140" rx="8" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="94" y="846" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ESP32 LOGIC POWER</text>
+<text x="94" y="870" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">USB 5 V (bench / flashing)</text>
+<text x="94" y="894" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Field supply: TBD</text>
+<text x="94" y="918" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">UNVERIFIED</text>
+</g>
+<g id="wifi-router"><title>Wi-Fi router / hotspot</title>
+<rect class="box" x="1080" y="175" width="260" height="90" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<g class="wifi-icon"><circle cx="1106" cy="228" r="3.5" fill="#2E7D32"/><path d="M1099.25,222.06 A9,9 0 0 1 1112.75,222.06" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M1094.0,217.44 A16,16 0 0 1 1118.0,217.44" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M1088.75,212.82 A23,23 0 0 1 1123.25,212.82" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/></g>
+<text x="1136" y="206" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">Wi-Fi ROUTER / HOTSPOT</text>
+<text x="1136" y="230" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">2.4 GHz · STA · DHCP IP</text>
+</g>
+<g id="browser"><title>Browser dashboard</title>
+<rect class="box" x="1424" y="165" width="280" height="112" rx="10" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="1440" y="190" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">BROWSER DASHBOARD</text>
+<text x="1440" y="212" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">http://&lt;IP&gt;/  (port 80)</text>
+<text x="1440" y="234" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">http://&lt;IP&gt;:81/stream</text>
+<text x="1440" y="256" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">MJPEG 160×120</text>
+</g>
+<g id="buck-input"><title>Buck input supply - UNVERIFIED</title>
+<rect class="box" x="1080" y="300" width="250" height="100" rx="8" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="1096" y="324" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">BUCK INPUT SUPPLY</text>
+<text x="1096" y="345" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Source / voltage: TBD</text>
+<text x="1096" y="366" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Shared with motor battery?</text>
+<text x="1096" y="387" font-size="14" font-weight="bold" text-anchor="start" fill="#C62828">UNVERIFIED</text>
+</g>
+<g id="buck-converter"><title>Buck converter - UNVERIFIED</title>
+<rect class="box" x="1080" y="440" width="250" height="140" rx="8" fill="#FFF8F8" stroke="#D32F2F" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="1140" y="462" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">IN+</text>
+<text x="1200" y="462" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2933">IN−</text>
+<text x="1096" y="490" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">BUCK CONVERTER</text>
+<text x="1096" y="512" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Model: TBD · set 5.0 V</text>
+<text x="1318" y="530" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT+</text>
+<text x="1318" y="565" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">OUT−</text>
+</g>
+<rect class="box" x="1080" y="594" width="290" height="66" rx="6" fill="url(#hatch)" stroke="#C62828" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="1094" y="618" font-size="15" font-weight="bold" text-anchor="start" fill="#C62828">UNVERIFIED – TEST BEFORE USE</text>
+<text x="1094" y="640" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">buck → ESP32-CAM 5V / GND</text>
+<g id="esp32-cam-mb"><title>ESP32-CAM-MB USB programmer</title>
+<rect class="box" x="1080" y="672" width="250" height="128" rx="8" fill="#F3FBF4" stroke="#1B5E20" stroke-width="2"/>
+<text x="1096" y="696" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">ESP32-CAM-MB (USB)</text>
+<text x="1096" y="720" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">USB 5 V power</text>
+<text x="1096" y="770" font-size="14" font-weight="bold" text-anchor="start" fill="#1B5E20">CONFIRMED WORKING</text>
+<text x="1318" y="705" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">GND</text>
+<text x="1318" y="745" font-size="14" font-weight="bold" text-anchor="end" fill="#1F2933">5V</text>
+</g>
+<g id="esp32-cam"><title>AI Thinker ESP32-CAM</title>
+<rect x="1565" y="398" width="30" height="34" rx="2" fill="#FFCC80" stroke="#E65100" stroke-width="1.5"/>
+<rect x="1530" y="318" width="100" height="82" rx="6" fill="#263238" stroke="#000000" stroke-width="2"/>
+<circle cx="1580" cy="350" r="22" fill="#37474F" stroke="#90A4AE" stroke-width="3"/><circle cx="1580" cy="350" r="10" fill="#1A237E"/>
+<text x="1580" y="392" font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">OV2640</text>
+<rect class="box" x="1460" y="430" width="220" height="360" rx="12" fill="#EEF3F8" stroke="#37474F" stroke-width="2.5"/>
+<path d="M1474,458 L1474.0,440 L1477.5,440 L1477.5,458 L1481.0,458 L1481.0,440 L1484.5,440 L1484.5,458 L1488.0,458 L1488.0,440 L1491.5,440 L1491.5,458 L1495.0,458 L1495.0,440 L1498.5,440 L1498.5,458 L1502.0,458 L1502.0,440 L1505.5,440 L1505.5,458 L1509.0,458 L1509.0,440 L1512.5,440 L1512.5,458 L1516.0,458" fill="none" stroke="#B8860B" stroke-width="2"/>
+<text x="1570" y="494" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2933">AI Thinker</text>
+<text x="1570" y="515" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2933">ESP32-CAM</text>
+<text x="1570" y="557" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2933">Wi-Fi STA · HTTP :80</text>
+<text x="1570" y="578" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2933">MJPEG :81/stream</text>
+<text x="1570" y="599" font-size="14" font-weight="normal" text-anchor="middle" fill="#1F2933">160×120 · JPEG q25</text>
+<text x="1570" y="650" font-size="14" font-weight="normal" text-anchor="middle" fill="#52606D">Other header pins unused</text>
+<rect x="1454" y="694" width="12" height="12" fill="#FFFFFF" stroke="#1F2933" stroke-width="2"/>
+<text x="1474" y="705" font-size="14" font-weight="bold" text-anchor="start" fill="#1F2933">GND</text>
+<rect x="1454" y="734" width="12" height="12" fill="#FFFFFF" stroke="#D32F2F" stroke-width="2"/>
+<text x="1474" y="745" font-size="14" font-weight="bold" text-anchor="start" fill="#D32F2F">5V</text>
+</g>
+<g id="grounding-note"><title>Grounding note</title>
+<rect class="box" x="1060" y="836" width="644" height="136" rx="8" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="1076" y="862" font-size="15" font-weight="bold" text-anchor="start" fill="#1F2933">GROUNDING</text>
+<text x="1076" y="886" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Subsystem A and B grounds are not wired together in any verified configuration.</text>
+<text x="1076" y="906" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">They become common only if one battery feeds both the L298N and the buck converter</text>
+<text x="1076" y="926" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">— UNVERIFIED. No GPIO, UART or SPI link exists between the two boards.</text>
+</g>
+</g>
+<g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires">
+<path class="wire" d="M326,470 L554,470" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>GPIO25 → ENA (PWM)</title></path>
+<text x="440" y="462" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GPIO25 → ENA (PWM)</text>
+<path class="wire" d="M326,510 L554,510" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>GPIO26 → IN1</title></path>
+<text x="440" y="502" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GPIO26 → IN1</text>
+<path class="wire" d="M326,550 L554,550" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>GPIO27 → IN2</title></path>
+<text x="440" y="542" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GPIO27 → IN2</text>
+<path class="wire" d="M326,600 L554,600" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>GPIO18 → IN3</title></path>
+<text x="440" y="592" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GPIO18 → IN3</text>
+<path class="wire" d="M326,640 L554,640" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>GPIO19 → IN4</title></path>
+<text x="440" y="632" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GPIO19 → IN4</text>
+<path class="wire" d="M326,680 L554,680" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>GPIO23 → ENB (PWM)</title></path>
+<text x="440" y="672" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565C0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GPIO23 → ENB (PWM)</text>
+<path class="wire" d="M326,735 L420,735 L420,900 L680,900" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>ESP32 GND to L298N GND</title></path>
+<path class="wire" d="M680,778 L680,900" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="432" y="892" font-size="14" font-weight="bold" text-anchor="start" fill="#212121">Common GND</text>
+<path class="wire" d="M686,910 L760,910" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Battery - to GND - UNVERIFIED</title></path>
+<path d="M680,900 L680,910 L686,910" fill="none" stroke="#212121" stroke-width="3"/>
+<circle cx="680" cy="900" r="6" fill="#212121"/>
+<g class="gnd-symbol"><line x1="680" y1="910" x2="680" y2="928" stroke="#212121" stroke-width="3"/><line x1="664" y1="928" x2="696" y2="928" stroke="#212121" stroke-width="3"/><line x1="670" y1="935" x2="690" y2="935" stroke="#212121" stroke-width="3"/><line x1="676" y1="942" x2="684" y2="942" stroke="#212121" stroke-width="3"/></g>
+<path class="wire" d="M750,778 L750,800 L800,800 L800,840" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Supply + to VMS - UNVERIFIED</title></path>
+<text x="440" y="800" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">+5V terminal: no verified</text>
+<text x="440" y="819" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">connection (role depends on</text>
+<text x="440" y="838" font-size="14" font-weight="normal" text-anchor="start" fill="#52606D">5V-EN jumper) — UNVERIFIED</text>
+<path class="wire" d="M200,820 L200,782" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#arr-red)"><title>USB 5 V into ESP32</title></path>
+<text x="212" y="806" font-size="14" font-weight="bold" text-anchor="start" fill="#D32F2F">USB 5 V</text>
+<path class="wire" d="M808,470 L857,470" fill="none" stroke="#EF6C00" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"></path>
+<path class="wire" d="M808,520 L857,520" fill="none" stroke="#EF6C00" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"></path>
+<path class="wire" d="M808,610 L863,610" fill="none" stroke="#EF6C00" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"></path>
+<path class="wire" d="M808,660 L863,660" fill="none" stroke="#EF6C00" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"></path>
+<path class="wire" d="M1330,740 L1454,740" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>MB 5V to ESP32-CAM 5V (confirmed)</title></path>
+<path class="wire" d="M1330,700 L1454,700" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"><title>MB GND to ESP32-CAM GND (confirmed)</title></path>
+<path class="wire" d="M1140,400 L1140,440" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"></path>
+<path class="wire" d="M1200,400 L1200,440" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"></path>
+<path class="wire" d="M1330,525 L1420,525 L1420,691 A9,9 0 0 1 1420,709 L1420,740" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Buck OUT+ to ESP32-CAM 5V - UNVERIFIED</title></path>
+<path d="M1420,687 L1420,691 A9,9 0 0 1 1420,709 L1420,713" fill="none" stroke="#D32F2F" stroke-width="3"/>
+<path class="wire" d="M1330,560 L1390,560 L1390,700" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"><title>Buck OUT- to ESP32-CAM GND - UNVERIFIED</title></path>
+<path class="leader" d="M1370,627 L1390,627" fill="none" stroke="#C62828" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"></path>
+<circle cx="1420" cy="740" r="6" fill="#D32F2F"/>
+<circle cx="1390" cy="700" r="6" fill="#212121"/>
+</g>
+<g id="layer-wireless" inkscape:groupmode="layer" inkscape:label="Wireless links">
+<path class="wire" d="M200,242 L200,296" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"><title>Bluetooth Classic SPP - wireless</title></path>
+<path d="M215.0,261.0 L229.0,274.0 L222,281.0 L222,255.0 L229.0,262.0 L215.0,275.0" fill="none" stroke="#2E7D32" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="240" y="266" font-size="14" font-weight="bold" text-anchor="start" fill="#2E7D32">Bluetooth Classic SPP “RC_CAR”</text>
+<text x="240" y="286" font-size="14" font-weight="normal" text-anchor="start" fill="#2E7D32">wireless — not a wire</text>
+<g class="wifi-icon"><circle cx="1490" cy="420" r="3.5" fill="#2E7D32"/><path d="M1483.25,414.06 A9,9 0 0 1 1496.75,414.06" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M1478.0,409.44 A16,16 0 0 1 1502.0,409.44" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/><path d="M1472.75,404.82 A23,23 0 0 1 1507.25,404.82" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round"/></g>
+<path class="wire" d="M1486,386 L1300,268" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"><title>Wi-Fi - wireless</title></path>
+<text x="1378" y="336" font-size="15" font-weight="bold" text-anchor="end" fill="#2E7D32">Wi-Fi</text>
+<path class="wire" d="M1342,215 L1420,215" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"><title>Video stream to browser</title></path>
+<text x="1381" y="204" font-size="14" font-weight="bold" text-anchor="middle" fill="#2E7D32">video</text>
+</g>
+<g id="layer-legend" inkscape:groupmode="layer" inkscape:label="Legend">
+<rect class="box" x="24" y="1004" width="576" height="212" rx="4" fill="#FAFBFC" stroke="#1F2933" stroke-width="1.5"/>
+<text x="40" y="1030" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">LEGEND</text>
+<path class="legend-sample" d="M40.0,1062 L92.0,1062" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1067" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Positive power (+)</text>
+<path class="legend-sample" d="M40.0,1099 L92.0,1099" fill="none" stroke="#212121" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1104" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Ground (GND)</text>
+<path class="legend-sample" d="M40.0,1136 L92.0,1136" fill="none" stroke="#1565C0" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1141" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Control signal (GPIO)</text>
+<path class="legend-sample" d="M40.0,1173 L92.0,1173" fill="none" stroke="#EF6C00" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"></path>
+<text x="104.0" y="1178" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Motor output (L298N → motor)</text>
+<path class="legend-sample" d="M312.0,1062 L364.0,1062" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr-green)"></path>
+<text x="376.0" y="1067" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Wireless link — NOT a wire</text>
+<path class="legend-sample" d="M312.0,1099 L364.0,1099" fill="none" stroke="#D32F2F" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="14 8"></path>
+<text x="376.0" y="1104" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Dashed = UNVERIFIED</text>
+<line x1="312.0" y1="1136" x2="364.0" y2="1136" stroke="#212121" stroke-width="3"/><line x1="338.0" y1="1136" x2="338.0" y2="1150" stroke="#212121" stroke-width="3"/>
+<circle cx="338.0" cy="1136" r="6" fill="#212121"/>
+<text x="376.0" y="1141" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Junction (connected)</text>
+<line x1="312.0" y1="1173" x2="364.0" y2="1173" stroke="#212121" stroke-width="3"/>
+<path d="M338.0,1158 L338.0,1164 A9,9 0 0 1 338.0,1182 L338.0,1188" fill="none" stroke="#D32F2F" stroke-width="3"/>
+<text x="376.0" y="1178" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">Crossing, no connection</text>
+</g>
+<g id="layer-notes" inkscape:groupmode="layer" inkscape:label="Verification notes">
+<rect class="box" x="612" y="1004" width="688" height="212" rx="4" fill="#FAFBFC" stroke="#1F2933" stroke-width="1.5"/>
+<text x="628" y="1030" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">SYSTEM WIRING SUMMARY</text>
+<text x="628" y="1054" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#1F2933">SEPARATE BOARDS:</tspan><tspan font-weight="normal" fill="#1F2933"> ESP32-WROOM and ESP32-CAM share no wire.</tspan></text>
+<text x="628" y="1077" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#2E7D32">PATHS:</tspan><tspan font-weight="normal" fill="#1F2933"> (1) Bluetooth Classic SPP “RC_CAR”: phone app → ESP32-WROOM.  (2) Wi-Fi STA:</tspan></text>
+<text x="628" y="1096" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">ESP32-CAM → router → browser (HTTP :80, MJPEG :81/stream).</text>
+<text x="628" y="1119" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#1B5E20">VERIFIED:</tspan><tspan font-weight="normal" fill="#1F2933"> GPIO 25/26/27/18/19/23 → ENA/IN1/IN2/IN3/IN4/ENB; ESP32-CAM power via</tspan></text>
+<text x="628" y="1138" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">ESP32-CAM-MB USB.</text>
+<text x="628" y="1161" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#C62828">UNVERIFIED:</tspan><tspan font-weight="normal" fill="#1F2933"> motor battery spec &amp; wiring, buck feed to ESP32-CAM, shared ground,</tspan></text>
+<text x="628" y="1180" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933">ESP32-WROOM field power, L298N 5V-EN jumper.</text>
+</g>
+<g id="layer-titleblock" inkscape:groupmode="layer" inkscape:label="Title block">
+<rect class="box" x="1312" y="1004" width="418" height="212" rx="0" fill="#FFFFFF" stroke="#1F2933" stroke-width="1.5"/>
+<text x="1324" y="1027.6666666666665" font-size="16" font-weight="bold" text-anchor="start" fill="#1F2933">ROBOTICS MONITORING SYSTEM</text>
+<line x1="1312" y1="1039.3333333333333" x2="1730" y2="1039.3333333333333" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1062.0" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">DRAWING  </tspan><tspan font-weight="normal" fill="#1F2933">Fig. 3 — Complete Hardware Wiring</tspan></text>
+<line x1="1312" y1="1074.6666666666667" x2="1730" y2="1074.6666666666667" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1097.3333333333335" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">FILE  </tspan><tspan font-weight="normal" fill="#1F2933">complete_hardware_wiring.svg</tspan></text>
+<line x1="1312" y1="1110.0" x2="1730" y2="1110.0" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1132.6666666666667" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">SOURCE  </tspan><tspan font-weight="normal" fill="#1F2933">firmware/*.ino · hardware/*.md</tspan></text>
+<line x1="1312" y1="1145.3333333333333" x2="1730" y2="1145.3333333333333" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1168.0" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">REV / DATE  </tspan><tspan font-weight="normal" fill="#1F2933">1.0  ·  2026-12-22  ·  Sheet 3 of 4</tspan></text>
+<line x1="1312" y1="1180.6666666666667" x2="1730" y2="1180.6666666666667" stroke="#1F2933" stroke-width="1"/>
+<text x="1324" y="1203.3333333333335" font-size="14" font-weight="normal" text-anchor="start" fill="#1F2933"><tspan font-weight="bold" fill="#52606D">STATUS  </tspan><tspan font-weight="normal" fill="#1F2933">Signals verified · power UNVERIFIED</tspan></text>
+</g>
+</svg>

@@ -1,6 +1,10 @@
 # System Architecture
 
-![System Architecture Diagram](../hardware/circuit_diagram/system_architecture.png)
+![Figure 4 — System Communication Architecture](../hardware/diagrams/system_communication_architecture.png)
+
+Editable: [`system_communication_architecture.svg`](../hardware/diagrams/system_communication_architecture.svg) · All diagrams: [`hardware/diagrams/README.md`](../hardware/diagrams/README.md)
+
+> **Note:** the browser dashboard's drive pad (`dashboard/js/hardware.js`) sends HTTP requests only — it is not connected to the Bluetooth firmware. It pairs only with the alternate Wi-Fi sketch below.
 
 ## Dual Independent Communication Paths
 
