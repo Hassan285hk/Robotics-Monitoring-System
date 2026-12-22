@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Robotics Monitoring System — ESP32-CAM</title>
+<style>
+:root{
+  --bg:#080808;
+  --card:#151515;
+  --card-2:#202020;
+  --border:#2a2a2a;
+  --border-soft:rgba(255,255,255,.06);
+  --accent:#FF6A00;
+  --accent-2:#FF8C38;
+  --accent-soft:rgba(255,106,0,.12);
+  --accent-line:rgba(255,106,0,.45);
+  --live-red:#EF4444;
+  --text:#F5F5F5;
+  --muted:#A3A3A3;
+  --dim:#6E6E6E;
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark;overflow-x:hidden}
+body{min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Top Navigation Bar */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(12,12,12,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1380px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--card-2);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--accent);flex-shrink:0;
+}
+.brand-title{font-size:15px;font-weight:700;letter-spacing:.07em;line-height:1.15;color:var(--text)}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  height:32px;padding:0 11px;border-radius:999px;
+  background:var(--card);border:1px solid var(--border);
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--muted);
+  white-space:nowrap;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.pill.is-online{border-color:var(--accent-line);background:var(--accent-soft);color:var(--text)}
+.pill.is-online .dot{background:var(--accent);box-shadow:0 0 8px rgba(255,106,0,.75)}
+.pill.is-live-red{color:var(--text);border-color:rgba(239,68,68,.38);background:rgba(239,68,68,.09)}
+.pill.is-live-red .dot{background:var(--live-red);box-shadow:0 0 8px rgba(239,68,68,.85);animation:redPulse 1.5s ease-in-out infinite}
+.pill.is-live-idle .dot{background:var(--dim);animation:none;box-shadow:none}
+.clock-pill{
+  height:32px;padding:0 11px;border-radius:8px;
+  background:var(--card-2);border:1px solid var(--border);
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--text);white-space:nowrap;
+}
+.clock-date{color:var(--muted);font-size:11px}
+
+/* Main Workspace */
+.wrap{
+  width:100%;max-width:1380px;margin:0 auto;padding:20px;
+  display:flex;flex-direction:column;gap:20px;flex:1;
+}
+
+/* Statistics Grid */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;
+  transition:border-color .2s var(--ease),transform .2s var(--ease);
+}
+.stat:hover{border-color:rgba(255,106,0,.38);transform:translateY(-1px)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.stat-ico{color:var(--accent-2);opacity:.85;display:inline-flex}
+.stat-val{font-size:18px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-val.is-accent{color:var(--accent-2)}
+.stat-val.is-muted{color:var(--muted)}
+.stat-sub{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Main 2-Column Layout */
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.75fr);gap:20px;align-items:start}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-title-wrap{display:flex;align-items:baseline;gap:10px;min-width:0}
+.card-title{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em}
+.card-tag{font-size:11px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:8px}
+.btn{
+  height:36px;padding:0 13px;border-radius:var(--r-sm);
+  background:var(--card-2);border:1px solid var(--border);color:var(--text);
+  font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:7px;
+  white-space:nowrap;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease);
+}
+.btn:hover{border-color:var(--accent);background:#262626}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2)}
+.btn-accent:hover{background:rgba(255,106,0,.22);border-color:var(--accent);color:#fff}
+.btn-icon{width:36px;padding:0;justify-content:center}
+
+/* Camera Viewport */
+.viewport{
+  position:relative;width:100%;aspect-ratio:4/3;max-height:70vh;
+  background:#050505;border:1px solid var(--border);border-radius:var(--r-md);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.viewport.is-live{border-color:rgba(255,106,0,.38)}
+.viewport:fullscreen{max-height:none;width:100%;height:100%;border:0;border-radius:0;background:#000}
+#streamImg{
+  position:relative;z-index:1;width:100%;height:100%;
+  object-fit:contain;display:block;
+}
+.viewport[data-state="offline"] #streamImg{visibility:hidden}
+
+/* Corner markers */
+.corner{position:absolute;z-index:3;width:14px;height:14px;border:0 solid rgba(255,106,0,.55);pointer-events:none}
+.c-tl{top:10px;left:10px;border-top-width:2px;border-left-width:2px}
+.c-tr{top:10px;right:10px;border-top-width:2px;border-right-width:2px}
+.c-bl{bottom:10px;left:10px;border-bottom-width:2px;border-left-width:2px}
+.c-br{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px}
+
+/* Video HUD */
+.hud-top,.hud-bot{
+  position:absolute;left:14px;right:14px;z-index:4;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;
+}
+.hud-top{top:12px}
+.hud-bot{bottom:12px}
+.badge{
+  height:26px;padding:0 10px;border-radius:6px;
+  background:rgba(8,8,8,.82);border:1px solid var(--border);
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);
+}
+.badge.is-live{border-color:rgba(239,68,68,.55);color:#fff}
+.badge.is-live .dot{background:var(--live-red);animation:redPulse 1.5s ease-in-out infinite}
+.badge.is-loading{border-color:var(--accent-line);color:var(--accent-2)}
+.badge.is-loading .dot{background:var(--accent)}
+.chip{
+  height:26px;padding:0 9px;border-radius:6px;
+  background:rgba(8,8,8,.78);border:1px solid var(--border-soft);
+  display:inline-flex;align-items:center;font-size:11px;color:#d4d4d4;
+  max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* Loading & Error Overlays */
+.overlay{
+  position:absolute;inset:0;z-index:2;padding:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:12px;background:rgba(8,8,8,.88);
+}
+.overlay[hidden]{display:none}
+.overlay.is-loading{background:rgba(8,8,8,.42);pointer-events:none}
+.spinner{
+  width:34px;height:34px;border-radius:50%;
+  border:3px solid rgba(255,106,0,.22);border-top-color:var(--accent);
+  animation:spin .85s linear infinite;
+}
+.ov-title{margin:0;font-size:15px;font-weight:700;color:var(--text)}
+.ov-desc{margin:0;max-width:410px;font-size:13px;line-height:1.5;color:var(--muted)}
+.ov-url{
+  padding:6px 12px;border-radius:6px;background:var(--card-2);border:1px solid var(--border);
+  font-size:12px;color:var(--accent-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.err-ico{
+  width:48px;height:48px;border-radius:12px;background:var(--card-2);
+  border:1px solid var(--accent-line);display:grid;place-items:center;color:var(--accent-2);
+}
+
+/* Stream Endpoint Strip */
+.stream-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--border-soft);
+  font-size:12px;color:var(--muted);
+}
+.stream-bar code{color:var(--text);font-size:12px;word-break:break-all}
+
+/* Camera Info Panel */
+.info-list{display:flex;flex-direction:column;border:1px solid var(--border-soft);border-radius:var(--r-md);overflow:hidden;background:var(--card-2)}
+.info-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 15px;border-bottom:1px solid var(--border-soft);font-size:13px;
+}
+.info-row:last-child{border-bottom:0}
+.info-key{color:var(--muted)}
+.info-val{color:var(--text);font-weight:600;text-align:right}
+.info-val.is-accent{color:var(--accent-2)}
+.info-val.is-offline{color:var(--muted)}
+.note-box{
+  padding:12px 14px;border-radius:var(--r-md);
+  background:rgba(255,106,0,.06);border:1px solid rgba(255,106,0,.22);
+  font-size:12px;line-height:1.5;color:var(--muted);
+}
+.note-box strong{color:var(--accent-2);font-weight:600}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--border);background:#0c0c0c;
+  padding:14px 20px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em;
+}
+
+@keyframes redPulse{0%,100%{opacity:1}50%{opacity:.32}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .topbar-in{padding:12px 14px}
+  .wrap{padding:14px;gap:14px}
+  .card{padding:14px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:12px 14px}
+  .stat-val{font-size:15px}
+  .clock-date{display:none}
+  .brand-title{font-size:13px}
+  .brand-sub{font-size:10px}
+  .btn span{display:none}
+  .btn{padding:0 10px}
+  .chip-url{max-width:58%}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">ROBOTICS MONITORING SYSTEM</div>
+        <div class="brand-sub">AI THINKER ESP32-CAM · OV2640</div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div id="navCamPill" class="pill"><span class="dot"></span><span id="navCamTxt">CAMERA OFFLINE</span></div>
+      <div id="navWifiPill" class="pill"><span class="dot"></span><span id="navWifiTxt">WI-FI CHECKING</span></div>
+      <div id="navLivePill" class="pill is-live-idle"><span class="dot"></span><span>LIVE</span></div>
+      <div class="clock-pill mono"><span id="clockDate" class="clock-date">--/--/----</span><span id="clockTime">--:--:--</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Monitoring Statistics (actual available telemetry only) -->
+  <section class="stats" aria-label="Monitoring statistics">
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Camera Connection</span>
+        <span class="stat-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>
+        </span>
+      </div>
+      <div id="statCam" class="stat-val is-muted">Initializing</div>
+      <div id="statCamSub" class="stat-sub mono">AI Thinker ESP32-CAM</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Wi-Fi Connection</span>
+        <span class="stat-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        </span>
+      </div>
+      <div id="statWifi" class="stat-val is-muted">Connecting</div>
+      <div id="statWifiSub" class="stat-sub mono">LAN HTTP link</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Stream Status</span>
+        <span class="stat-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+        </span>
+      </div>
+      <div id="statStream" class="stat-val is-muted">Initializing</div>
+      <div id="statStreamSub" class="stat-sub mono">MJPEG · Port 81</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Camera Resolution</span>
+        <span class="stat-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h18"/></svg>
+        </span>
+      </div>
+      <div id="statRes" class="stat-val mono">160 × 120</div>
+      <div class="stat-sub mono">QQVGA · 4:3 · OV2640</div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <section class="grid">
+    <!-- Live Camera Feed -->
+    <article class="card" aria-label="Live camera monitoring">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <h1 class="card-title">Live Camera Feed</h1>
+          <span class="card-tag mono">MJPEG · /stream</span>
+        </div>
+        <div class="actions">
+          <button id="btnReconnect" class="btn btn-accent" type="button" title="Reconnect stream">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Reconnect</span>
+          </button>
+          <button id="btnFullscreen" class="btn btn-icon" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="viewport" class="viewport" data-state="loading">
+        <img id="streamImg" referrerpolicy="no-referrer" decoding="sync" alt="ESP32-CAM OV2640 live video stream">
+
+        <span class="corner c-tl" aria-hidden="true"></span>
+        <span class="corner c-tr" aria-hidden="true"></span>
+        <span class="corner c-bl" aria-hidden="true"></span>
+        <span class="corner c-br" aria-hidden="true"></span>
+
+        <div class="hud-top">
+          <div id="liveBadge" class="badge is-loading"><span class="dot"></span><span id="liveBadgeTxt">CONNECTING</span></div>
+          <span id="resChip" class="chip mono">160×120</span>
+        </div>
+
+        <div class="hud-bot">
+          <span id="urlChip" class="chip chip-url mono">—</span>
+          <span id="statusChip" class="chip">Initializing stream…</span>
+        </div>
+
+        <!-- Loading Overlay (translucent so incoming frames remain visible) -->
+        <div id="loadingOverlay" class="overlay is-loading">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="ov-title">Connecting to live stream</p>
+        </div>
+
+        <!-- Error Overlay (shown only when stream fails / unavailable) -->
+        <div id="errorOverlay" class="overlay" hidden>
+          <div class="err-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/><path d="M2 2l20 20"/></svg>
+          </div>
+          <h2 class="ov-title">Video feed unavailable</h2>
+          <p id="errMsg" class="ov-desc">Unable to reach the ESP32-CAM MJPEG stream. Confirm the device is powered on, close any duplicate stream tab, and retry.</p>
+          <code id="errUrl" class="ov-url mono">—</code>
+          <button id="btnRetry" class="btn btn-accent" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Retry Stream</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stream-bar">
+        <span>Active endpoint: <code id="endpointCode" class="mono">—</code></span>
+        <span id="lastEvent" class="mono">Waiting for frames</span>
+      </div>
+    </article>
+
+    <!-- Camera Information Panel -->
+    <aside class="card" aria-label="Camera specifications and status">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <h2 class="card-title">Camera Information</h2>
+        </div>
+        <span class="card-tag mono">HARDWARE</span>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row"><span class="info-key">Camera</span><span class="info-val">AI Thinker ESP32-CAM</span></div>
+        <div class="info-row"><span class="info-key">Sensor</span><span class="info-val mono">OV2640</span></div>
+        <div class="info-row"><span class="info-key">Resolution</span><span id="infoRes" class="info-val mono">160 × 120</span></div>
+        <div class="info-row"><span class="info-key">Stream Port</span><span class="info-val mono">81</span></div>
+        <div class="info-row"><span class="info-key">Connection</span><span class="info-val">Wi-Fi</span></div>
+        <div class="info-row"><span class="info-key">Device Host</span><span id="infoHost" class="info-val mono">—</span></div>
+        <div class="info-row"><span class="info-key">Camera Status</span><span id="infoStatus" class="info-val is-offline">Offline</span></div>
+      </div>
+
+      <div class="note-box">
+        <strong>Stream note:</strong> This dashboard loads the MJPEG stream dynamically from the device's own IP on port <strong>81</strong>. Keep only one active stream tab open for reliable playback.
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">ESP32-CAM Robotics Monitoring System</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var params = new URLSearchParams(window.location.search);
+  var host = (params.get('ip') || window.location.hostname || '').trim();
+  var streamUrl = host ? ('http://' + host + ':81/stream') : '';
+
+  var img = document.getElementById('streamImg');
+  var viewport = document.getElementById('viewport');
+  var loadingOverlay = document.getElementById('loadingOverlay');
+  var errorOverlay = document.getElementById('errorOverlay');
+  var errMsg = document.getElementById('errMsg');
+  var errUrl = document.getElementById('errUrl');
+  var liveBadge = document.getElementById('liveBadge');
+  var liveBadgeTxt = document.getElementById('liveBadgeTxt');
+  var resChip = document.getElementById('resChip');
+  var urlChip = document.getElementById('urlChip');
+  var statusChip = document.getElementById('statusChip');
+  var endpointCode = document.getElementById('endpointCode');
+  var lastEvent = document.getElementById('lastEvent');
+
+  var navCamPill = document.getElementById('navCamPill');
+  var navCamTxt = document.getElementById('navCamTxt');
+  var navWifiPill = document.getElementById('navWifiPill');
+  var navWifiTxt = document.getElementById('navWifiTxt');
+  var navLivePill = document.getElementById('navLivePill');
+
+  var statCam = document.getElementById('statCam');
+  var statWifi = document.getElementById('statWifi');
+  var statWifiSub = document.getElementById('statWifiSub');
+  var statStream = document.getElementById('statStream');
+  var statStreamSub = document.getElementById('statStreamSub');
+  var statRes = document.getElementById('statRes');
+
+  var infoRes = document.getElementById('infoRes');
+  var infoHost = document.getElementById('infoHost');
+  var infoStatus = document.getElementById('infoStatus');
+
+  var clockDate = document.getElementById('clockDate');
+  var clockTime = document.getElementById('clockTime');
+
+  var btnReconnect = document.getElementById('btnReconnect');
+  var btnRetry = document.getElementById('btnRetry');
+  var btnFullscreen = document.getElementById('btnFullscreen');
+
+  var state = 'loading';
+  var pollTimer = null;
+  var timeoutTimer = null;
+  var reattachTimer = null;
+  var token = 0;
+  var TIMEOUT_MS = 18000;
+
+  urlChip.textContent = streamUrl || 'No host IP detected';
+  endpointCode.textContent = streamUrl || 'http://<ESP32_IP>:81/stream';
+  errUrl.textContent = streamUrl || 'http://<ESP32_IP>:81/stream';
+  infoHost.textContent = host || '—';
+
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+  function nowTime(){
+    var d = new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function tickClock(){
+    var d = new Date();
+    clockDate.textContent = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    clockTime.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  function clearTimers(){
+    if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+    if (timeoutTimer){ clearTimeout(timeoutTimer); timeoutTimer = null; }
+    if (reattachTimer){ clearTimeout(reattachTimer); reattachTimer = null; }
+  }
+
+  function setWifiUi(streamOnline){
+    if (!navigator.onLine){
+      navWifiPill.className = 'pill';
+      navWifiTxt.textContent = 'WI-FI OFFLINE';
+      statWifi.textContent = 'Offline';
+      statWifi.className = 'stat-val is-muted';
+      statWifiSub.textContent = 'Network disconnected';
+      return;
+    }
+    if (streamOnline){
+      navWifiPill.className = 'pill is-online';
+      navWifiTxt.textContent = 'WI-FI CONNECTED';
+      statWifi.textContent = 'Connected';
+      statWifi.className = 'stat-val is-accent';
+      statWifiSub.textContent = host || 'Local Wi-Fi';
+    } else {
+      navWifiPill.className = 'pill';
+      navWifiTxt.textContent = 'WI-FI STANDBY';
+      statWifi.textContent = 'Awaiting Link';
+      statWifi.className = 'stat-val is-muted';
+      statWifiSub.textContent = host || 'No response from camera';
+    }
+  }
+
+  function applyState(next, message){
+    state = next;
+    viewport.setAttribute('data-state', next);
+    viewport.classList.toggle('is-live', next === 'live');
+
+    if (next === 'live'){
+      loadingOverlay.hidden = true;
+      errorOverlay.hidden = true;
+
+      liveBadge.className = 'badge is-live';
+      liveBadgeTxt.textContent = 'LIVE';
+      statusChip.textContent = 'Stream active';
+      lastEvent.textContent = 'Live since ' + nowTime();
+
+      navCamPill.className = 'pill is-online';
+      navCamTxt.textContent = 'CAMERA ONLINE';
+      navLivePill.className = 'pill is-live-red';
+
+      statCam.textContent = 'Online';
+      statCam.className = 'stat-val is-accent';
+      statStream.textContent = 'Active';
+      statStream.className = 'stat-val is-accent';
+      statStreamSub.textContent = 'MJPEG frames receiving';
+
+      infoStatus.textContent = 'Online';
+      infoStatus.className = 'info-val is-accent';
+
+      if (img.naturalWidth > 0 && img.naturalHeight > 0){
+        var r = img.naturalWidth + ' × ' + img.naturalHeight;
+        resChip.textContent = img.naturalWidth + '×' + img.naturalHeight;
+        statRes.textContent = r;
+        infoRes.textContent = r;
+      }
+      setWifiUi(true);
+    } else if (next === 'loading'){
+      loadingOverlay.hidden = false;
+      errorOverlay.hidden = true;
+
+      liveBadge.className = 'badge is-loading';
+      liveBadgeTxt.textContent = 'CONNECTING';
+      statusChip.textContent = 'Initializing stream…';
+      lastEvent.textContent = 'Connecting at ' + nowTime();
+
+      navCamPill.className = 'pill';
+      navCamTxt.textContent = 'CAMERA CONNECTING';
+      navLivePill.className = 'pill is-live-idle';
+
+      statCam.textContent = 'Connecting';
+      statCam.className = 'stat-val is-muted';
+      statStream.textContent = 'Initializing';
+      statStream.className = 'stat-val is-muted';
+      statStreamSub.textContent = 'Opening port 81';
+
+      infoStatus.textContent = 'Connecting';
+      infoStatus.className = 'info-val is-offline';
+      setWifiUi(false);
+    } else {
+      loadingOverlay.hidden = true;
+      errorOverlay.hidden = false;
+      if (message) errMsg.textContent = message;
+
+      liveBadge.className = 'badge';
+      liveBadgeTxt.textContent = 'OFFLINE';
+      statusChip.textContent = 'No signal';
+      lastEvent.textContent = 'Failed at ' + nowTime();
+
+      navCamPill.className = 'pill';
+      navCamTxt.textContent = 'CAMERA OFFLINE';
+      navLivePill.className = 'pill is-live-idle';
+
+      statCam.textContent = 'Offline';
+      statCam.className = 'stat-val is-muted';
+      statStream.textContent = 'Unavailable';
+      statStream.className = 'stat-val is-muted';
+      statStreamSub.textContent = 'No frames received';
+
+      infoStatus.textContent = 'Offline';
+      infoStatus.className = 'info-val is-offline';
+      setWifiUi(false);
+    }
+  }
+
+  function startMonitor(myToken){
+    pollTimer = setInterval(function(){
+      if (myToken !== token || state !== 'loading'){
+        if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+        return;
+      }
+      if (img.naturalWidth > 0){
+        clearTimers();
+        applyState('live');
+      }
+    }, 250);
+
+    timeoutTimer = setTimeout(function(){
+      if (myToken !== token || state !== 'loading') return;
+      if (img.naturalWidth > 0){
+        clearTimers();
+        applyState('live');
+        return;
+      }
+      img.removeAttribute('src');
+      applyState('offline', 'Timed out waiting for MJPEG frames from ' + streamUrl + '. Close any other tab viewing this stream (ESP32-CAM supports one active client) and verify Wi-Fi connectivity.');
+    }, TIMEOUT_MS);
+  }
+
+  function connectStream(isReconnect){
+    clearTimers();
+    if (!streamUrl){
+      applyState('offline', 'Could not determine ESP32-CAM host IP. Open this dashboard directly from http://<ESP32_IP>/ or pass ?ip=<ESP32_IP>.');
+      return;
+    }
+    if (window.location.protocol === 'https:' && streamUrl.indexOf('http://') === 0){
+      applyState('offline', 'Blocked by browser mixed-content protection: open this page over HTTP (http://<ESP32_IP>/) to view the ESP32-CAM MJPEG stream.');
+      return;
+    }
+
+    token += 1;
+    var myToken = token;
+    applyState('loading');
+
+    if (isReconnect && img.hasAttribute('src')){
+      img.removeAttribute('src');
+      reattachTimer = setTimeout(function(){
+        if (myToken !== token) return;
+        img.src = streamUrl;
+        startMonitor(myToken);
+      }, 120);
+    } else {
+      img.src = streamUrl;
+      startMonitor(myToken);
+    }
+  }
+
+  img.addEventListener('load', function(){
+    if (state !== 'loading') return;
+    clearTimers();
+    applyState('live');
+  });
+
+  img.addEventListener('error', function(){
+    if (!img.getAttribute('src')) return;
+    clearTimers();
+    img.removeAttribute('src');
+    applyState('offline', 'Unable to reach ' + streamUrl + '. Check that the ESP32-CAM is powered on, on the same Wi-Fi network, and not already open in another tab.');
+  });
+
+  btnReconnect.addEventListener('click', function(){ connectStream(true); });
+  btnRetry.addEventListener('click', function(){ connectStream(true); });
+
+  btnFullscreen.addEventListener('click', function(){
+    if (document.fullscreenElement === viewport){
+      document.exitFullscreen().catch(function(){});
+    } else if (viewport.requestFullscreen){
+      viewport.requestFullscreen().catch(function(){});
+    } else if (viewport.webkitRequestFullscreen){
+      viewport.webkitRequestFullscreen();
+    }
+  });
+
+  window.addEventListener('online', function(){ setWifiUi(state === 'live'); });
+  window.addEventListener('offline', function(){ setWifiUi(false); });
+
+  connectStream(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* ==========================================================================
+   RC DRIVE — Design Tokens (Strict Orange × Black Industrial Palette)
+   ========================================================================== */
+
+:root {
+  /* Core surfaces */
+  --bg-primary: #090909;
+  --bg-secondary: #111111;
+  --bg-card: #171717;
+  --bg-well: #121212;
+  --bg-elevated: #1e1e1e;
+
+  /* Accent (strictly orange) */
+  --accent: #FF6A00;
+  --accent-hover: #FF8C38;
+  --accent-dim: rgba(255, 106, 0, 0.14);
+  --accent-dim-strong: rgba(255, 106, 0, 0.24);
+  --accent-border: rgba(255, 106, 0, 0.55);
+  --accent-glow-sm: 0 0 14px rgba(255, 106, 0, 0.18);
+  --accent-glow-md: 0 0 24px rgba(255, 106, 0, 0.34);
+
+  /* Emergency red-orange (stays inside warm orange-red family) */
+  --estop-base: #1b110f;
+  --estop-accent: #e03c00;
+  --estop-bright: #ff561a;
+  --estop-border: rgba(224, 60, 0, 0.55);
+  --estop-glow: 0 0 22px rgba(224, 60, 0, 0.28);
+
+  /* Text */
+  --text-primary: #F5F5F5;
+  --text-secondary: #929292;
+  --text-muted: #666666;
+  --text-on-accent: #090909;
+
+  /* Borders & hairlines */
+  --border: #292929;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: #3a3a3a;
+
+  /* Typography */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Spacing scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii (nested consistently) */
+  --radius-panel: 16px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-enter: 420ms;
+
+  /* Elevation */
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 10px rgba(0, 0, 0, 0.45);
+  --shadow-button-press: inset 0 3px 8px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 106, 0, 0.32);
+}

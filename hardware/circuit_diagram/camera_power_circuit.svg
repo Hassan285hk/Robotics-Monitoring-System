@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1a1c20" stroke-width="1"/>
+    </pattern>
+    <marker id="arrOrg2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF6A00"/>
+    </marker>
+    <marker id="arrWarn2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGray2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A1A1AA"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="780" fill="#0B0C0E"/>
+  <rect width="1280" height="780" fill="url(#grid2)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1280" height="74" fill="#111215"/>
+  <line x1="0" y1="74" x2="1280" y2="74" stroke="#272A30" stroke-width="1.5"/>
+  <text x="40" y="34" fill="#F5F5F5" font-size="22" font-weight="700" letter-spacing="0.6">ESP32-CAM &amp; POWER CIRCUIT DIAGRAM</text>
+  <text x="40" y="56" fill="#9CA3AF" font-size="13">AI Thinker ESP32-CAM + OV2640 Interface  &#8226;  Confirmed USB Power vs Unverified Buck Converter Path</text>
+  <rect x="1008" y="20" width="232" height="34" rx="6" fill="#211A0A" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="1124" y="42" fill="#FBBF24" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.6">BUCK PATH: UNVERIFIED</text>
+
+  <!-- UNVERIFIED BUCK CONVERTER SECTION (Top Left) -->
+  <rect x="52" y="114" width="600" height="248" rx="12" fill="#16120B" stroke="#F59E0B" stroke-width="2" stroke-dasharray="10 6"/>
+  <rect x="72" y="101" width="268" height="24" rx="4" fill="#211A0A" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="206" y="117" fill="#FBBF24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.6">UNVERIFIED / TO BE TESTED</text>
+
+  <!-- Power Supply Input Box -->
+  <rect x="80" y="160" width="166" height="122" rx="10" fill="#15171B" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="163" y="196" fill="#F5F5F5" font-size="14" font-weight="700" text-anchor="middle">POWER SUPPLY</text>
+  <text x="163" y="216" fill="#9CA3AF" font-size="11" text-anchor="middle">(Battery / Source)</text>
+  <text x="163" y="242" fill="#FBBF24" font-size="11" font-weight="600" text-anchor="middle">Voltage: TBD</text>
+  <text x="163" y="260" fill="#FBBF24" font-size="11" font-weight="600" text-anchor="middle">Current: TBD</text>
+
+  <!-- Buck Converter Box -->
+  <rect x="348" y="152" width="222" height="138" rx="10" fill="#15171B" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="459" y="182" fill="#F5F5F5" font-size="15" font-weight="700" text-anchor="middle">BUCK CONVERTER</text>
+  <text x="459" y="201" fill="#9CA3AF" font-size="11" text-anchor="middle">Step-Down Regulator</text>
+  <text x="364" y="232" fill="#FBBF24" font-size="11.5" font-weight="600">IN+</text>
+  <text x="364" y="266" fill="#A1A1AA" font-size="11.5" font-weight="600">IN-</text>
+  <text x="554" y="232" fill="#FBBF24" font-size="11.5" font-weight="600" text-anchor="end">OUT+ (5V)</text>
+  <text x="554" y="266" fill="#A1A1AA" font-size="11.5" font-weight="600" text-anchor="end">OUT- (GND)</text>
+  <text x="459" y="282" fill="#9CA3AF" font-size="9.5" text-anchor="middle">Verify 5.0V w/ multimeter first</text>
+
+  <!-- Dashed Power Supply -> Buck Wires -->
+  <line x1="246" y1="228" x2="340" y2="228" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrWarn2)"/>
+  <text x="293" y="218" fill="#FBBF24" font-size="10.5" font-weight="600" text-anchor="middle">V_IN +</text>
+  <line x1="246" y1="262" x2="340" y2="262" stroke="#A1A1AA" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrGray2)"/>
+  <text x="293" y="253" fill="#D4D4D8" font-size="10.5" font-weight="600" text-anchor="middle">GND (-)</text>
+
+  <text x="352" y="328" fill="#FDE68A" font-size="11.5" font-weight="600" text-anchor="middle">Status: Powering ESP32-CAM directly from buck converter has NOT yet been verified.</text>
+  <text x="352" y="346" fill="#9CA3AF" font-size="10.5" text-anchor="middle">Exact buck model &amp; current rating not confirmed. Measure output voltage BEFORE connecting 5V pin.</text>
+
+  <!-- CONFIRMED USB PROGRAMMER SECTION (Bottom Left) -->
+  <rect x="52" y="406" width="600" height="196" rx="12" fill="#131614" stroke="#FF6A00" stroke-width="2"/>
+  <rect x="72" y="393" width="248" height="24" rx="4" fill="#1F1610" stroke="#FF6A00" stroke-width="1.2"/>
+  <text x="196" y="409" fill="#FF8C38" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.6">CONFIRMED WORKING TEST PATH</text>
+
+  <rect x="86" y="446" width="214" height="112" rx="10" fill="#15171B" stroke="#FF6A00" stroke-width="1.5"/>
+  <text x="193" y="482" fill="#F5F5F5" font-size="15" font-weight="700" text-anchor="middle">USB PROGRAMMER</text>
+  <text x="193" y="502" fill="#FF8C38" font-size="11.5" font-weight="600" text-anchor="middle">ESP32-CAM-MB / Shield</text>
+  <text x="193" y="528" fill="#9CA3AF" font-size="11" text-anchor="middle">Used during verified camera</text>
+  <text x="193" y="544" fill="#9CA3AF" font-size="11" text-anchor="middle">&amp; Wi-Fi streaming tests</text>
+
+  <rect x="364" y="458" width="250" height="88" rx="8" fill="#101114" stroke="#272A30"/>
+  <text x="489" y="484" fill="#E5E7EB" font-size="12" font-weight="700" text-anchor="middle">VERIFIED SERIAL OUTPUT</text>
+  <text x="489" y="504" fill="#9CA3AF" font-size="11" text-anchor="middle">PSRAM detected &#8226; OV2640 OK</text>
+  <text x="489" y="522" fill="#9CA3AF" font-size="11" text-anchor="middle">HTTP :80 &amp; MJPEG :81/stream</text>
+  <text x="489" y="538" fill="#FF8C38" font-size="11" text-anchor="middle">RSSI: approx. -36 to -50 dBm</text>
+
+  <line x1="300" y1="502" x2="356" y2="502" stroke="#FF6A00" stroke-width="2" marker-end="url(#arrOrg2)"/>
+
+  <!-- AI Thinker ESP32-CAM Board (Right) -->
+  <rect x="748" y="114" width="480" height="488" rx="12" fill="#15171B" stroke="#FF6A00" stroke-width="2"/>
+  <rect x="748" y="114" width="480" height="60" rx="12" fill="#1F1610"/>
+  <rect x="748" y="158" width="480" height="16" fill="#1F1610"/>
+  <line x1="748" y1="174" x2="1228" y2="174" stroke="#FF6A00" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="988" y="143" fill="#F5F5F5" font-size="18" font-weight="700" text-anchor="middle">AI THINKER ESP32-CAM</text>
+  <text x="988" y="164" fill="#FF8C38" font-size="11.5" font-weight="600" text-anchor="middle">Separate Board  &#8226;  OV2640 Camera  &#8226;  Wi-Fi STA Mode</text>
+
+  <!-- Left Power Pins on ESP32-CAM -->
+  <circle cx="748" cy="228" r="6" fill="#F59E0B"/>
+  <text x="764" y="233" fill="#FBBF24" font-size="13" font-weight="700">5V Input Pin</text>
+  <circle cx="748" cy="262" r="6" fill="#A1A1AA"/>
+  <text x="764" y="267" fill="#D4D4D8" font-size="13" font-weight="700">GND Pin</text>
+
+  <!-- Buck -> ESP32-CAM dashed wires -->
+  <line x1="570" y1="228" x2="738" y2="228" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrWarn2)"/>
+  <text x="698" y="218" fill="#FBBF24" font-size="10.5" font-weight="700" text-anchor="middle">5V (UNVERIFIED)</text>
+  <line x1="570" y1="262" x2="738" y2="262" stroke="#A1A1AA" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrGray2)"/>
+  <text x="698" y="253" fill="#D4D4D8" font-size="10.5" font-weight="700" text-anchor="middle">GND</text>
+
+  <!-- Ground symbol under GND line -->
+  <line x1="698" y1="262" x2="698" y2="292" stroke="#A1A1AA" stroke-width="2"/>
+  <line x1="684" y1="292" x2="712" y2="292" stroke="#A1A1AA" stroke-width="2"/>
+  <line x1="689" y1="298" x2="707" y2="298" stroke="#A1A1AA" stroke-width="1.8"/>
+  <line x1="694" y1="304" x2="702" y2="304" stroke="#A1A1AA" stroke-width="1.6"/>
+
+  <!-- USB Programmer -> ESP32-CAM header connection -->
+  <path d="M 652 502 L 700 502 L 700 570 L 738 570" fill="none" stroke="#FF6A00" stroke-width="2.4" marker-end="url(#arrOrg2)"/>
+  <circle cx="748" cy="570" r="5.5" fill="#FF6A00"/>
+  <text x="764" y="574" fill="#F5F5F5" font-size="11.5" font-weight="700">USB 5V / GND / UART <tspan fill="#9CA3AF" font-weight="400">(Confirmed test header)</tspan></text>
+
+  <!-- Internal OV2640 Ribbon Interface Table -->
+  <rect x="774" y="294" width="430" height="252" rx="10" fill="#101114" stroke="#272A30" stroke-width="1.2"/>
+  <text x="989" y="320" fill="#FF8C38" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing="0.6">OV2640 INTERNAL GPIO MAP (esp32_camera.ino)</text>
+  <line x1="774" y1="330" x2="1204" y2="330" stroke="#272A30"/>
+
+  <!-- Two-column GPIO table inside box -->
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#D4D4D8">
+    <text x="794" y="354"><tspan fill="#9CA3AF">PWDN  :</tspan> GPIO 32</text>
+    <text x="794" y="375"><tspan fill="#9CA3AF">RESET :</tspan> -1 (N/C)</text>
+    <text x="794" y="396"><tspan fill="#9CA3AF">XCLK  :</tspan> GPIO 0</text>
+    <text x="794" y="417"><tspan fill="#9CA3AF">SIOD  :</tspan> GPIO 26</text>
+    <text x="794" y="438"><tspan fill="#9CA3AF">SIOC  :</tspan> GPIO 27</text>
+    <text x="794" y="459"><tspan fill="#9CA3AF">VSYNC :</tspan> GPIO 25</text>
+    <text x="794" y="480"><tspan fill="#9CA3AF">HREF  :</tspan> GPIO 23</text>
+    <text x="794" y="501"><tspan fill="#9CA3AF">PCLK  :</tspan> GPIO 22</text>
+
+    <text x="1008" y="354"><tspan fill="#9CA3AF">Y9 (D7):</tspan> GPIO 35</text>
+    <text x="1008" y="375"><tspan fill="#9CA3AF">Y8 (D6):</tspan> GPIO 34</text>
+    <text x="1008" y="396"><tspan fill="#9CA3AF">Y7 (D5):</tspan> GPIO 39</text>
+    <text x="1008" y="417"><tspan fill="#9CA3AF">Y6 (D4):</tspan> GPIO 36</text>
+    <text x="1008" y="438"><tspan fill="#9CA3AF">Y5 (D3):</tspan> GPIO 21</text>
+    <text x="1008" y="459"><tspan fill="#9CA3AF">Y4 (D2):</tspan> GPIO 19</text>
+    <text x="1008" y="480"><tspan fill="#9CA3AF">Y3 (D1):</tspan> GPIO 18</text>
+    <text x="1008" y="501"><tspan fill="#9CA3AF">Y2 (D0):</tspan> GPIO 5</text>
+  </g>
+  <line x1="774" y1="515" x2="1204" y2="515" stroke="#272A30"/>
+  <text x="989" y="534" fill="#9CA3AF" font-size="11" text-anchor="middle">QQVGA 160&#215;120  &#8226;  JPEG q=25  &#8226;  XCLK 20 MHz  &#8226;  PSRAM fb_count=2</text>
+
+  <!-- Note bar at bottom -->
+  <rect x="52" y="636" width="1176" height="82" rx="10" fill="#15171B" stroke="#272A30"/>
+  <text x="76" y="666" fill="#FF8C38" font-size="12" font-weight="700">NOTE — SEPARATE MICROCONTROLLER BOARDS:</text>
+  <text x="76" y="688" fill="#D4D4D8" font-size="12">The AI Thinker ESP32-CAM and ESP32-WROOM motor controller are physically separate boards. Notice GPIO 18, 19, 23, 25, 26, 27</text>
+  <text x="76" y="706" fill="#9CA3AF" font-size="11.5">appear on both boards, but they are completely independent MCUs with no wired signal link between them.</text>
+
+  <!-- Footer -->
+  <text x="40" y="756" fill="#6B7280" font-size="11">Robotics Monitoring System  &#8226;  hardware/circuit_diagram/camera_power_circuit.svg</text>
+  <text x="1240" y="756" fill="#6B7280" font-size="11" text-anchor="end">Buck converter path marked UNVERIFIED</text>
+</svg>

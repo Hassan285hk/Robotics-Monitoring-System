@@ -1,0 +1,65 @@
+# ==============================================================================
+# Robotics Monitoring System — .gitignore
+# ==============================================================================
+
+# --- Secrets & Local Environment Configuration ---
+.env
+.env.*
+!.env.example
+secrets.h
+wifi_credentials.h
+config_local.h
+*.local.js
+*.local.json
+*.pem
+*.key
+
+# --- Arduino IDE / PlatformIO / ESP32 Build Artifacts ---
+build/
+.pio/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.map
+*.hex
+*.o
+*.a
+*.d
+*.merged.bin
+arduino-cli.yaml
+
+# --- Node / Frontend Temporary Files (if tooling added later) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+coverage/
+
+# --- Editors & IDEs ---
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# --- Python / Local Test Server ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- OS Metadata & Temp Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+~$*.pptx
+~$*.docx
+~$*.xlsx

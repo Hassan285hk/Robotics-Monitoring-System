@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>RC DRIVE — Remote Vehicle Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" aria-label="RC DRIVE home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <path d="M4 17.5L7.6 10.2C8.3 8.8 9.7 8 11.2 8H19.4C20.5 8 21.5 8.6 22.1 9.5L24.5 13.5V18C24.5 19.1 23.6 20 22.5 20H5.5C4.4 20 3.5 19.1 3.5 18V17.5H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M8.5 13.2H20.5" stroke="#FF6A00" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="9" cy="19.5" r="2.2" fill="#090909" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="19.5" cy="19.5" r="2.2" fill="#090909" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">RC DRIVE</span>
+            <span class="brand-sub">INTELLIGENT CONTROL SYSTEM</span>
+          </span>
+        </a>
+
+        <div class="topbar-status" aria-label="Hardware status indicators">
+          <div id="navCamStatus" class="status-pill is-offline" title="ESP32-CAM Stream">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-pill-label">CAM</span>
+            <span id="navCamStatusText" class="status-pill-value">Offline</span>
+          </div>
+
+          <div id="navWifiStatus" class="status-pill is-standby" title="Local Wi-Fi Link">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-pill-label">WI-FI</span>
+            <span id="navWifiStatusText" class="status-pill-value">LAN Wait</span>
+          </div>
+
+          <div id="navMotorStatus" class="status-pill is-standby" title="ESP32-WROOM Motor Controller">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-pill-label">MOTOR</span>
+            <span id="navMotorStatusText" class="status-pill-value">Awaiting</span>
+          </div>
+
+          <button id="btnOpenSettings" class="icon-btn topbar-settings" type="button" aria-label="Open hardware settings" title="Hardware settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="workspace">
+      <!-- Page Header -->
+      <section class="page-header reveal reveal-1">
+        <div class="page-title-block">
+          <h1 class="page-title">REMOTE VEHICLE CONTROL</h1>
+          <p class="page-subtitle">Real-time monitoring &amp; intelligent vehicle operation</p>
+        </div>
+
+        <div class="page-header-meta">
+          <div class="header-conn">
+            <span id="headerSysDot" class="sys-dot is-idle" aria-hidden="true"></span>
+            <span id="headerConnText" class="header-conn-text">Hardware Standby</span>
+          </div>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span id="headerModeBadge" class="mode-badge">PREVIEW MODE</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Control Workspace -->
+      <section class="dashboard-grid">
+        <!-- LEFT SECTION — LIVE CAMERA -->
+        <article class="panel camera-panel reveal reveal-2" aria-label="Live camera feed">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Live Camera</h2>
+              <span class="panel-meta mono">ESP32-CAM · QQVGA 4:3</span>
+            </div>
+
+            <div class="panel-actions">
+              <button id="btnCameraReconnect" class="action-btn" type="button" title="Reconnect camera stream">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+                  <path d="M21 3v5h-5"/>
+                </svg>
+                <span>Reconnect</span>
+              </button>
+              <button id="btnCameraFullscreen" class="icon-btn" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="cameraFrame" class="camera-frame" data-state="connecting">
+            <!-- Real ESP32-CAM MJPEG Stream (standard img, no crossorigin/video/canvas) -->
+            <img
+              id="cameraStreamImg"
+              class="camera-stream-img"
+              src="http://50.0.0.40:81/stream"
+              referrerpolicy="no-referrer"
+              decoding="sync"
+              alt="AI Thinker ESP32-CAM OV2640 live video stream"
+            >
+
+            <!-- Subtle alignment corner reticles -->
+            <span class="reticle reticle-tl" aria-hidden="true"></span>
+            <span class="reticle reticle-tr" aria-hidden="true"></span>
+            <span class="reticle reticle-bl" aria-hidden="true"></span>
+            <span class="reticle reticle-br" aria-hidden="true"></span>
+
+            <!-- Minimal Top HUD Overlay -->
+            <div class="cam-hud cam-hud-top">
+              <div id="cameraLiveBadge" class="cam-live-badge is-connecting">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="cameraLiveLabel">CONNECTING</span>
+              </div>
+              <div class="cam-hud-right">
+                <span id="cameraResOverlay" class="cam-chip mono">160 × 120</span>
+                <span id="cameraClock" class="cam-chip mono">--:--:--</span>
+              </div>
+            </div>
+
+            <!-- Minimal Bottom HUD Overlay -->
+            <div class="cam-hud cam-hud-bottom">
+              <span id="cameraUrlOverlay" class="cam-chip cam-url-chip mono">http://50.0.0.40:81/stream</span>
+              <span id="cameraStatusBarText" class="cam-chip cam-status-chip">Connecting…</span>
+            </div>
+
+            <!-- Honest Offline / Error State (hidden while connecting/live, never displays fake video) -->
+            <div id="cameraEmptyState" class="camera-empty" hidden>
+              <div class="camera-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                  <path d="M2 2l20 20" class="cam-slash"/>
+                </svg>
+              </div>
+              <h3 id="cameraEmptyTitle" class="camera-empty-title">Camera offline</h3>
+              <p id="cameraEmptyDetail" class="camera-empty-detail">
+                Confirm the ESP32-CAM is powered on and your device is on the same Wi-Fi hotspot.
+              </p>
+              <code id="cameraEmptyUrl" class="camera-empty-url mono">http://50.0.0.40:81/stream</code>
+              <button id="cameraRetryBtn" class="btn-outline-accent" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+                  <path d="M21 3v5h-5"/>
+                </svg>
+                <span>Reconnect Camera</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Dynamic IP Configuration Bar -->
+          <form id="quickCameraIpForm" class="camera-ip-bar" autocomplete="off">
+            <label for="quickCameraIp" class="camera-ip-label">Camera IP</label>
+            <input id="quickCameraIp" class="camera-ip-input mono" type="text" value="50.0.0.40" placeholder="50.0.0.40" aria-label="ESP32-CAM IP Address">
+            <button id="btnApplyCameraIp" class="action-btn camera-ip-apply" type="submit">Apply IP</button>
+          </form>
+
+          <!-- Compact Camera Hardware & Stream Metadata Strip -->
+          <div class="camera-meta-strip">
+            <div class="camera-meta-item">
+              <span class="meta-label">Camera Model</span>
+              <span id="cameraMetaModel" class="meta-value">AI Thinker</span>
+            </div>
+            <div class="camera-meta-item">
+              <span class="meta-label">Sensor</span>
+              <span id="cameraMetaSensor" class="meta-value mono">OV2640</span>
+            </div>
+            <div class="camera-meta-item">
+              <span class="meta-label">Resolution</span>
+              <span id="cameraMetaRes" class="meta-value mono">160 × 120</span>
+            </div>
+            <div class="camera-meta-item">
+              <span class="meta-label">Host IP</span>
+              <span id="cameraMetaIp" class="meta-value mono">50.0.0.40</span>
+            </div>
+            <div class="camera-meta-item">
+              <span class="meta-label">Stream Port</span>
+              <span id="cameraMetaPort" class="meta-value mono">:81</span>
+            </div>
+            <div class="camera-meta-item">
+              <span class="meta-label">Stream State</span>
+              <span id="cameraMetaState" class="meta-value mono">CONNECTING</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT SECTION — VEHICLE CONTROL -->
+        <aside class="panel control-panel reveal reveal-3" aria-label="Vehicle drive controls">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Drive Controls</h2>
+              <span class="panel-meta mono">L298N · 8-WAY</span>
+            </div>
+            <span id="activeVectorPill" class="telemetry-pill">IDLE</span>
+          </div>
+
+          <!-- Honest Controller Banner -->
+          <div id="controlModeBanner" class="mode-banner" role="status">
+            <span class="mode-banner-dot" aria-hidden="true"></span>
+            <span id="controlModeBannerText">MOTOR CONTROLLER — AWAITING CONNECTION</span>
+          </div>
+
+          <!-- Command Telemetry Strip -->
+          <div class="command-readout">
+            <div class="command-readout-left">
+              <span class="meta-label">Active Command</span>
+              <div class="command-readout-main">
+                <span id="activeCmdCode" class="command-code mono">S</span>
+                <span id="activeCmdLabel" class="command-name">Standby</span>
+              </div>
+            </div>
+            <span id="packetPreview" class="packet-tag mono">READY · GET /cmd?c=S</span>
+          </div>
+
+          <!-- Tactile Directional Control Pad -->
+          <div class="dpad-stage">
+            <div id="dpadContainer" class="dpad-housing" data-active-cmd="S" role="group" aria-label="Directional drive pad — press and hold to move">
+              <!-- Machined degree ticks around the circular bezel -->
+              <span class="bezel-tick tick-n" aria-hidden="true"></span>
+              <span class="bezel-tick tick-e" aria-hidden="true"></span>
+              <span class="bezel-tick tick-s" aria-hidden="true"></span>
+              <span class="bezel-tick tick-w" aria-hidden="true"></span>
+
+              <div class="dpad-grid">
+                <!-- Row 1: NW, N, NE -->
+                <button class="dpad-btn is-diag" type="button" data-cmd="G" aria-label="Forward Left (G)" aria-pressed="false" title="Forward + Left (G / Q)">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 17L7 7"/>
+                    <path d="M15 7H7v8"/>
+                  </svg>
+                  <span class="dpad-key mono">G</span>
+                </button>
+
+                <button class="dpad-btn is-cardinal" type="button" data-cmd="F" aria-label="Forward (F)" aria-pressed="false" title="Forward (F / W / ↑)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19V5"/>
+                    <path d="M6 11l6-6 6 6"/>
+                  </svg>
+                  <span class="dpad-key mono">F</span>
+                </button>
+
+                <button class="dpad-btn is-diag" type="button" data-cmd="I" aria-label="Forward Right (I)" aria-pressed="false" title="Forward + Right (I / E)">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                  <span class="dpad-key mono">I</span>
+                </button>
+
+                <!-- Row 2: W, STOP, E -->
+                <button class="dpad-btn is-cardinal" type="button" data-cmd="L" aria-label="Left (L)" aria-pressed="false" title="Left (L / A / ←)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <path d="M11 6l-6 6 6 6"/>
+                  </svg>
+                  <span class="dpad-key mono">L</span>
+                </button>
+
+                <button class="dpad-btn is-stop" type="button" data-cmd="S" aria-label="Stop (S)" title="Stop (S)">
+                  <span class="stop-core" aria-hidden="true"></span>
+                  <span class="stop-text">STOP</span>
+                </button>
+
+                <button class="dpad-btn is-cardinal" type="button" data-cmd="R" aria-label="Right (R)" aria-pressed="false" title="Right (R / D / →)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="M13 6l6 6-6 6"/>
+                  </svg>
+                  <span class="dpad-key mono">R</span>
+                </button>
+
+                <!-- Row 3: SW, S, SE -->
+                <button class="dpad-btn is-diag" type="button" data-cmd="H" aria-label="Backward Left (H)" aria-pressed="false" title="Backward + Left (H / Z)">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 7L7 17"/>
+                    <path d="M15 17H7V9"/>
+                  </svg>
+                  <span class="dpad-key mono">H</span>
+                </button>
+
+                <button class="dpad-btn is-cardinal" type="button" data-cmd="B" aria-label="Backward (B)" aria-pressed="false" title="Backward (Cmd: B / Key: S or ↓)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"/>
+                    <path d="M6 13l6 6 6-6"/>
+                  </svg>
+                  <span class="dpad-key mono">B</span>
+                </button>
+
+                <button class="dpad-btn is-diag" type="button" data-cmd="J" aria-label="Backward Right (J)" aria-pressed="false" title="Backward + Right (J / C)">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7l10 10"/>
+                    <path d="M9 17h8V9"/>
+                  </svg>
+                  <span class="dpad-key mono">J</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="dpad-hint">
+              Press and hold to drive · <kbd class="keycap">WASD</kbd> / <kbd class="keycap">QEZC</kbd> · <kbd class="keycap">Space</kbd> E-Stop
+            </p>
+          </div>
+
+          <!-- Speed Control -->
+          <div class="control-section">
+            <div class="control-section-head">
+              <span class="section-label">Speed Mode</span>
+              <span id="speedPwmReadout" class="pwm-readout mono">180 / 255</span>
+            </div>
+
+            <div class="speed-segmented" role="radiogroup" aria-label="Select motor speed mode">
+              <button class="speed-btn" type="button" role="radio" aria-checked="false" data-speed="low">
+                <span class="speed-name">LOW</span>
+                <span class="speed-val mono">100</span>
+              </button>
+              <button class="speed-btn is-selected" type="button" role="radio" aria-checked="true" data-speed="medium">
+                <span class="speed-name">MEDIUM</span>
+                <span class="speed-val mono">180</span>
+              </button>
+              <button class="speed-btn" type="button" role="radio" aria-checked="false" data-speed="high">
+                <span class="speed-name">HIGH</span>
+                <span class="speed-val mono">255</span>
+              </button>
+            </div>
+
+            <div class="speed-meter" aria-hidden="true">
+              <div id="speedMeterFill" class="speed-meter-fill"></div>
+            </div>
+          </div>
+
+          <!-- Emergency Stop -->
+          <button id="btnEmergencyStop" class="estop-btn" type="button" aria-label="Emergency stop all motors">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>EMERGENCY STOP</span>
+          </button>
+        </aside>
+      </section>
+
+      <!-- SYSTEM STATUS PANEL -->
+      <section class="panel status-panel reveal reveal-4" aria-label="System telemetry status">
+        <div class="panel-header status-panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">System Status</h2>
+            <span class="panel-meta">Live hardware readiness</span>
+          </div>
+          <span class="panel-meta mono">No simulated telemetry</span>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-cell">
+            <span class="status-cell-label">ESP32-CAM</span>
+            <span id="sysCamState" class="status-cell-value is-muted">CONNECTING</span>
+            <span id="sysCamSub" class="status-cell-sub mono">50.0.0.40:81</span>
+          </div>
+
+          <div class="status-cell">
+            <span class="status-cell-label">ESP32-WROOM</span>
+            <span id="sysMotorState" class="status-cell-value is-muted">Awaiting Connection</span>
+            <span id="sysMotorSub" class="status-cell-sub">ESP32-WROOM not yet paired</span>
+          </div>
+
+          <div class="status-cell">
+            <span class="status-cell-label">Wi-Fi Link</span>
+            <span id="sysWifiState" class="status-cell-value is-muted">Unverified</span>
+            <span id="sysWifiSub" class="status-cell-sub">Wi-Fi link not confirmed independently</span>
+          </div>
+
+          <div class="status-cell">
+            <span class="status-cell-label">Camera Stream</span>
+            <span id="sysStreamState" class="status-cell-value is-muted">CONNECTING</span>
+            <span id="sysStreamSub" class="status-cell-sub">Awaiting first frame</span>
+          </div>
+
+          <div class="status-cell">
+            <span class="status-cell-label">Speed Mode</span>
+            <span id="sysSpeedState" class="status-cell-value">MEDIUM · 180</span>
+            <span id="sysSpeedSub" class="status-cell-sub mono">Command code 3</span>
+          </div>
+
+          <div class="status-cell">
+            <span class="status-cell-label">Movement Command</span>
+            <span id="sysCmdState" class="status-cell-value">S — Stop</span>
+            <span id="sysCmdSub" class="status-cell-sub">Preview mode only</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hardware Settings Modal -->
+    <div id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="settingsTitle" class="modal-title">Hardware Settings</h2>
+            <p class="modal-subtitle">Configure ESP32-CAM and future ESP32-WROOM endpoints</p>
+          </div>
+          <button id="btnCloseSettings" class="icon-btn" type="button" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <form id="settingsForm" class="modal-body">
+          <fieldset class="settings-group">
+            <legend class="settings-legend">ESP32-CAM Video Stream</legend>
+            <div class="field-row">
+              <label class="field field-grow">
+                <span class="field-label">Camera IP Address</span>
+                <input id="inputCameraIp" class="field-input mono" type="text" placeholder="50.0.0.40" autocomplete="off">
+              </label>
+              <label class="field field-port">
+                <span class="field-label">Port</span>
+                <input id="inputCameraPort" class="field-input mono" type="number" min="1" max="65535" value="81">
+              </label>
+            </div>
+            <label class="toggle-field">
+              <input id="inputAutoReconnect" type="checkbox">
+              <span>Auto-reconnect stream every 5 seconds on failure</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="settings-group">
+            <legend class="settings-legend">ESP32-WROOM Motor Controller</legend>
+            <label class="field">
+              <span class="field-label">Controller Base URL (optional)</span>
+              <input id="inputMotorUrl" class="field-input mono" type="text" placeholder="http://192.168.0.108" autocomplete="off">
+              <span class="field-help">Leave empty to stay in Preview Mode until motor hardware is online.</span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Speed Endpoint Format</span>
+              <select id="inputSpeedProtocol" class="field-input">
+                <option value="code">Single-char code — /cmd?c=1 | 3 | 9</option>
+                <option value="pwm">PWM value (camera.ino) — /speed?v=100 | 180 | 255</option>
+              </select>
+            </label>
+
+            <div class="probe-row">
+              <button id="btnTestMotor" class="action-btn" type="button">Test Controller Connection</button>
+              <span id="settingsMotorResult" class="settings-probe-result"></span>
+            </div>
+          </fieldset>
+
+          <div class="modal-footer">
+            <button id="btnResetSettings" class="text-btn" type="button">Reset defaults</button>
+            <div class="modal-footer-actions">
+              <button id="btnCancelSettings" class="action-btn" type="button">Cancel</button>
+              <button class="primary-btn" type="submit">Save &amp; Apply</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
